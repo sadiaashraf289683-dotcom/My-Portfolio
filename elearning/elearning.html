@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Dashboard - Portfolio Showcase</title>
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        .course-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+            border: 1px solid transparent;
+        }
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+            border-color: #3a86ff; /* Use a theme color */
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Hamburger Menu -->
+        <button class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="./projects.html" class="nav-item">
+                    <i class="fas fa-book-open"></i>
+                    <span>My Courses</span>
+                </a>
+                 <a href="#" class="nav-item" id="settings-btn">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="./index.html" class="nav-item back-link">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Portfolio</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1>E-Learning Dashboard</h1>
+                <p>Welcome back!</p>
+            </header>
+            
+            <div class="header-actions">
+                <input type="text" id="search-input" placeholder="Search courses...">
+                <select id="category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="PHP">PHP</option>
+                    <option value="Laravel">Laravel</option>
+                    <option value="JavaScript">JavaScript</option>
+                </select>
+            </div>
+
+            <div id="courses-grid" class="courses-grid">
+                <!-- JS will populate this -->
+            </div>
+
+            <div class="card code-showcase-container">
+                <h3>Behind the Scenes: The Laravel Code</h3>
+                <div class="code-tabs">
+                    <button class="tab-link active" onclick="openCodeTab(event, 'controller')">Controller</button>
+                    <button class="tab-link" onclick="openCodeTab(event, 'view')">View (Blade)</button>
+                    <button class="tab-link" onclick="openCodeTab(event, 'route')">Route</button>
+                </div>
+                <div id="controller" class="code-content">
+                    <p>The <strong>Controller</strong> handles the request, fetches data, and passes it to the view.</p>
+                    <pre><code>// app/Http/Controllers/CourseController.php
+public function index(Request $request) {
+    $query = Course::query();
+    if ($request->has('category')) {
+        $query->where('category', $request->category);
+    }
+    $courses = $query->get();
+    return view('courses.index', compact('courses'));
+}</code></pre>
+                </div>
+                <div id="view" class="code-content" style="display:none">
+                    <p>The <strong>View</strong> uses a `foreach` loop to dynamically render each course card.</p>
+                    <pre><code>&lt;!-- resources/views/courses/index.blade.php --&gt;
+&lt;div class="courses-grid"&gt;
+    @foreach ($courses as $course)
+        &lt;div class="course-card"&gt;
+            &lt;!-- ... card content ... --&gt;
+        &lt;/div&gt;
+    @endforeach
+&lt;/div&gt;</code></pre>
+                </div>
+                <div id="route" class="code-content" style="display:none">
+                    <p>The <strong>Route</strong> defines the URL and connects it to the controller method.</p>
+                    <pre><code>// routes/web.php
+use App\Http\Controllers\CourseController;
+Route::get('/courses', [CourseController::class, 'index']);</code></pre>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button id="close-modal-btn" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <section class="settings-section">
+                    <h4>Color Theme</h4>
+                    <div class="theme-options">
+                        <div class="theme-option" data-theme="default">
+                            <div class="color-swatch" style="background-color: #3a86ff;"></div>
+                            <span>Default</span>
+                        </div>
+                        <div class="theme-option" data-theme="dark">
+                            <div class="color-swatch" style="background-color: #2c3e50;"></div>
+                            <span>Dark</span>
+                        </div>
+                        <div class="theme-option" data-theme="forest">
+                            <div class="color-swatch" style="background-color: #3c8c5a;"></div>
+                            <span>Forest</span>
+                        </div>
+                        <div class="theme-option" data-theme="sunset">
+                            <div class="color-swatch" style="background-color: #d63384;"></div>
+                            <span>Sunset</span>
+                        </div>
+                    </div>
+                </section>
+                 <section class="settings-section">
+                    <h4>Layout Density</h4>
+                    <div class="density-options">
+                        <button class="density-btn" data-density="comfortable">Comfortable</button>
+                        <button class="density-btn" data-density="compact">Compact</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+    // --- Data ---
+    const coursesData = [
+        { title: 'Advanced Laravel', category: 'Laravel', image: '../assets/images/advancedlaravel.png' },
+        { title: 'PHP for Beginners', category: 'PHP', image: '../assets/images/php.png' },
+        { title: 'Vue.js Fundamentals', category: 'JavaScript', image: '../assets/images/vue_js.png' },
+        { title: 'Laravel API Development', category: 'Laravel', image: '../assets/images/laravel.png' },
+        { title: 'Object-Oriented PHP', category: 'PHP', image: '../assets/images/object.png' },
+        { title: 'Modern JavaScript (ES6+)', category: 'JavaScript', image: '../assets/images/ES6.png' },
+        { title: 'Building a REST API', category: 'Laravel', image: '../assets/images/rest.png' },
+        { title: 'React for Beginners', category: 'JavaScript', image: '../assets/images/react.png' }
+    ];
+
+    // --- DOM Elements ---
+    const coursesGrid = document.getElementById('courses-grid');
+    const searchInput = document.getElementById('search-input');
+    const categoryFilter = document.getElementById('category-filter');
+
+    // --- Functions ---
+    const renderCourses = (filteredCourses) => {
+        coursesGrid.innerHTML = '';
+        filteredCourses.forEach(course => {
+            const card = document.createElement('a');
+            card.href = `project_details.html?title=${encodeURIComponent(course.title)}`;
+            card.className = 'course-card card'; // Use card class for styling
+            card.innerHTML = `
+                <img src="${course.image}" alt="${course.title}">
+                <div class="course-info">
+                    <h4>${course.title}</h4>
+                    <span class="course-category">${course.category}</span>
+                </div>
+            `;
+            coursesGrid.appendChild(card);
+        });
+    };
+
+    const filterCourses = () => {
+        const searchTerm = searchInput.value.toLowerCase();
+        const selectedCategory = categoryFilter.value;
+
+        const filtered = coursesData.filter(course => {
+            const matchesCategory = selectedCategory === 'all' || course.category === selectedCategory;
+            const matchesSearch = course.title.toLowerCase().includes(searchTerm);
+            return matchesCategory && matchesSearch;
+        });
+        renderCourses(filtered);
+    };
+
+    function openCodeTab(evt, codeName) {
+        let i, codecontent, tablinks;
+        codecontent = document.getElementsByClassName("code-content");
+        for (i = 0; i < codecontent.length; i++) {
+            codecontent[i].style.display = "none";
+        }
+        tablinks = document.getElementsByClassName("tab-link");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+        document.getElementById(codeName).style.display = "block";
+        evt.currentTarget.className += " active";
+    }
+
+    // --- Mobile Menu Toggle ---
+    const hamburger = document.getElementById('hamburger');
+    const sidebar = document.getElementById('sidebar');
+
+    if (hamburger && sidebar) {
+        hamburger.addEventListener('click', function() {
+            hamburger.classList.toggle('active');
+            sidebar.classList.toggle('active');
+        });
+    }
+
+    // --- Event Listeners & Initial Load ---
+    document.addEventListener('DOMContentLoaded', () => {
+        const body = document.body;
+        
+        // Settings Persistence
+        const savedTheme = localStorage.getItem('dashboard-theme-v2') || 'default';
+        const savedDensity = localStorage.getItem('dashboard-density-v2') || 'comfortable';
+
+        const applyTheme = (theme) => {
+            body.className = '';
+            body.classList.add(`theme-${theme}`);
+            if(localStorage.getItem('dashboard-density-v2')) {
+                body.classList.add(`density-${localStorage.getItem('dashboard-density-v2')}`);
+            }
+            localStorage.setItem('dashboard-theme-v2', theme);
+            document.querySelectorAll('.theme-option').forEach(opt => {
+                opt.classList.toggle('active', opt.dataset.theme === theme);
+            });
+        };
+
+        const applyDensity = (density) => {
+            body.classList.remove('density-comfortable', 'density-compact');
+            body.classList.add(`density-${density}`);
+            localStorage.setItem('dashboard-density-v2', density);
+            document.querySelectorAll('.density-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.density === density);
+            });
+        };
+        
+        applyTheme(savedTheme);
+        applyDensity(savedDensity);
+        
+        // Initial Render
+        filterCourses();
+        document.querySelector('.tab-link.active').click();
+
+        // Modal Listeners
+        const settingsBtn = document.getElementById('settings-btn');
+        const modal = document.getElementById('settings-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+
+        settingsBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            modal.style.display = 'flex';
+        });
+
+        const closeModal = () => modal.style.display = 'none';
+        closeModalBtn.addEventListener('click', closeModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        // Event Handlers
+        searchInput.addEventListener('input', filterCourses);
+        categoryFilter.addEventListener('change', filterCourses);
+        document.querySelectorAll('.theme-option').forEach(option => {
+            option.addEventListener('click', () => applyTheme(option.dataset.theme));
+        });
+        document.querySelectorAll('.density-btn').forEach(button => {
+            button.addEventListener('click', () => applyDensity(button.dataset.density));
+        });
+    });
+    </script>
+</body>
+</html> 
+

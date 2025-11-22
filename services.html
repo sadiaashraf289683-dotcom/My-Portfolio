@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sadia Islam | Services</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link href="./assets/css/style.css" rel="stylesheet">
+  <link href="./assets/css/button-themes.css" rel="stylesheet">
+  <link href="./assets/css/footer.css" rel="stylesheet">
+  <link href="./assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="./assets/css/slick.css" rel="stylesheet">
+  <!-- Slick CSS -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+  <link href="https://unpkg.com/lucide-static@latest/font/lucide.css" rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="./lightbox.js"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .arrow-animate { display: inline-block; transition: transform 0.3s ease; }
+    .btn-animate:hover .arrow-animate { transform: rotate(360deg); }
+
+    /* --- Reusable Animations --- */
+    .fade-left { opacity: 0; transform: translateX(-100px); }
+    .slide-up { opacity: 0; transform: translateY(80px); }
+    .rotate-in { opacity: 0; transform: rotate(45deg); }
+    .counter-num { font-weight: bold; }
+
+    .fade-left.active { text-decoration: underline; }
+
+    /* Navbar Responsive */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: #fbfbfb;
+      margin: 3px 0;
+      transition: 0.3s;
+    }
+    .nav-links {
+      display: flex;
+    }
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+      .nav-links {
+        position: fixed;
+        right: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: #f8f7ec;
+        width: 250px;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+        padding: 20px 0;
+        height: calc(100vh - 70px);
+        z-index: 1001;
+      }
+      .nav-links.active {
+        right: 0;
+        display: flex !important;
+      }
+      .nav-links a {
+        margin: 10px 0;
+      }
+    }
+
+    body { font-family: 'Arial', sans-serif; margin: 0; background: #f8f7ed; color: #222; }
+    .services { padding: 140px 10% 80px; max-width: 1200px; margin: 0 auto; text-align: left; }
+    .services h4 { font-size: 1.75rem; font-weight: 500; letter-spacing: 2px; color: #5a512f; margin-bottom: 10px; text-transform: uppercase; opacity: 0; transform: translateY(20px);}
+    .services h2 { font-size: 3rem; font-weight: 300; line-height: 1.2; margin-bottom: 40px; color: #222; opacity: 0; transform: translateY(20px);}
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+    .card {
+      background: #563329; color: #fefde6; padding: 30px 25px 25px 25px;
+      border-radius: 12px; min-height: 220px; text-align: center;
+      opacity: 0; transform: translateY(50px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card img { width: 80px; margin-bottom: 20px; background: #fff; padding: 10px; border-radius: 10px; }
+    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 12px; }
+    .card p { font-size: 0.95rem; color: #ddd; line-height: 1.5; }
+  </style>
+</head>
+<body class="bg-[#f8f7ec] text-[#222] font-sans">
+
+  <!-- Navbar -->
+  <header id="navbar">
+  <nav class="flex justify-between items-center w-full px-4 md:px-8">
+      <div class="logo">
+        <a href="./index.html"><img src="./assets/images/sadialogo.png" class="h-12 w-12 md:h-16 md:w-16"></a>
+      </div>
+    <div class="nav-links mobile hidden md:flex flex-col md:flex-row items-center gap-4">
+      <a href="./services.html" class="active">SERVICES</a>
+      <a href="./projects.html">PROJECTS</a>
+      <a href="./about.html">ABOUT ME</a>
+      <a href="./quote.html" class="btn-quote-dark btn-animate" style="color: black;">
+        GET A QUOTE
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+        </svg>
+      </a>
+    </div>
+    <div class="hamburger md:hidden">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative h-screen flex items-center justify-center">
+    <video autoplay muted loop playsinline id="background-video" class="absolute inset-0 w-full h-full object-cover z-0">
+      <source src="./assets/images/file.mp4" type="video/mp4">
+    </video>
+    <div class="relative z-10 text-left mr-[300px]">
+      <h1 class="text-4xl md:text-6xl font-bold mb-4 text-white">My Services</h1>
+      <p class="text-xl md:text-2xl mb-6 text-gray-200">Custom web solutions to help your business succeed</p>
+      <a href="./quote.html" class="btn-quote-dark btn-animate flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-black" style="width: 230px;">
+        GET A QUOTE
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+<section class="services text-center">
+  <h4>MY SERVICES</h4>
+  <h2>Custom Web Solutions to Help Your Business Succeed</h2>
+  <div class="cards">
+    <div class="card">
+      <img src="./assets/images/development.png" alt="Custom Web Application Development">
+      <h3>Custom Web Application Development</h3>
+      <p>End-to-end web development tailored to your business needs. From idea to deployment, I create scalable, secure, and high-performance applications using Laravel, React, and MySQL.</p>
+    </div>
+    <div class="card">
+      <img src="./assets/images/coding.png" alt="Responsive Website Design">
+      <h3>Responsive Website Design</h3>
+      <p>Pixel-perfect, mobile-first websites designed for a seamless user experience. I specialize in clean UI, modern design principles, and fast-loading pages that engage your audience.</p>
+    </div>
+    <div class="card">
+      <img src="./assets/images/full-stack.png" alt="API Integration & Ongoing Maintenance">
+      <h3>API Integration & Ongoing Maintenance</h3>
+      <p>I integrate third-party services, build custom APIs, and provide ongoing support to keep your web applications reliable, secure, and up-to-date.</p>
+    </div>
+    <div class="card">
+      <img src="./assets/images/full-stack (1).png" alt="E-Commerce Development">
+      <h3>E-Commerce Development</h3>
+      <p>Build secure, scalable online stores with custom features, seamless checkout experiences, and integrations for payment gateways, shipping, and inventory management.</p>
+    </div>
+    <div class="card">
+      <img src="./assets/images/right-arrow.png" alt="Progressive Web Apps (PWA)">
+      <h3>Progressive Web Apps (PWA)</h3>
+      <p>Deliver fast, app-like experiences directly from the browser. I create responsive, mobile-first applications that work flawlessly across all devices.</p>
+    </div>
+    <div class="card">
+      <img src="./assets/images/web-optimization.png" alt="Website Optimization & SEO Setup">
+      <h3>Website Optimization & SEO Setup</h3>
+      <p>Improve site speed, search visibility, and user experience. I provide code optimization, on-page SEO, and analytics integration to help your site rank better.</p>
+    </div>
+  </div>
+</section>
+
+  <footer class="footer-main" style="background-color: #563329; color: white; text-align: center;">
+  <div class="footer-brand mb-5" style="font-weight: 400;">SADIA ISLAM</div>
+  <div class="footer-columns">
+    <div class="footer-column">
+      <ul class="mt-5">
+        <li><a href="./services.html" class="active">SERVICES</a></li>
+        <li><a href="./projects.html">PROJECTS</a></li>
+        <li><a href="./about.html">ABOUT ME</a></li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h6 class="mb-4">ADDRESS</h6>
+      <p>CHITTAGONG, BANGLADESH</p>
+      <p>+880-1881875813</p>
+      <p>sadia.islam.si42@gmail.com</p>
+    </div>
+    <div class="footer-column socials">
+      <h6 class="mb-4">SOCIALS</h6>
+      <a style="margin-left: 105px;" href="https://www.facebook.com/sadia.ashraf2809">Facebook</a>
+      <a style="margin-left: 105px;" href="">Instagram</a>
+      <a style="margin-left: 105px;" href="">LinkedIn</a>
+    </div>
+    <div class="footer-column inquiries">
+      <h6 class="mb-4">INQUIRIES</h6>
+      <a href="./quote.html" class="btn-quote-dark btn-animate mt-5 ms-5">GET A QUOTE
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+  <div class="footer-bottom-bar">
+    <div class="footer-bottom-inner">
+      <a href="./privacy-policy.html">Privacy Policy</a>
+      <a href="./accessibility-statement.html">Accessibility Statement</a>
+      <p class="mt-4">© 2025 Sadia Islam. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+// Header fade in
+gsap.from("header", { y: -80, opacity: 0, duration: 1 });
+
+// Hero section sequential animations
+const heroTl = gsap.timeline();
+heroTl.fromTo("#hero h1", {x: -100, opacity: 0}, {x: 0, opacity: 1, duration: 0.8})
+  .fromTo("#hero p", {x: -100, opacity: 0}, {x: 0, opacity: 1, duration: 0.8})
+  .fromTo("#hero a", {y: 50, opacity: 0}, {y: 0, opacity: 1, duration: 0.8}, "-=0.5");
+
+// Animate headings
+gsap.to(".services h4", { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.2 });
+gsap.to(".services h2", { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.4 });
+
+// Animate cards with stagger
+gsap.utils.toArray(".card").forEach((card, i) => {
+  gsap.to(card, {
+    scrollTrigger: { trigger: card, start: "top 85%" },
+    y: 0,
+    opacity: 1,
+    duration: 0.7,
+    ease: "power3.out",
+    delay: i * 0.15
+  });
+
+  // Hover effect
+  card.addEventListener("mouseenter", () => {
+    gsap.to(card, { scale: 1.07, boxShadow: "0 20px 40px rgba(0,0,0,0.5)", duration: 0.4, ease: "power3.out" });
+  });
+  card.addEventListener("mouseleave", () => {
+    gsap.to(card, { scale: 1, boxShadow: "0 5px 15px rgba(0,0,0,0.2)", duration: 0.3, ease: "power2.inOut" });
+  });
+});
+
+// Footer animation
+gsap.from("footer", {
+  scrollTrigger: { trigger: "footer", start: "top 90%" },
+  y: 50,
+  opacity: 0,
+  duration: 1,
+  ease: "power3.out"
+});
+
+    // Hamburger menu toggle
+    const hamburger = document.querySelector(".hamburger");
+    const navLinks = document.querySelector(".nav-links");
+
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projects - Sadia Islam | Full Stack Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link href="./assets/css/style.css" rel="stylesheet">
+  <link href="./assets/css/button-themes.css" rel="stylesheet">
+  <link href="./assets/css/footer.css" rel="stylesheet">
+  <link href="./assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="./assets/css/slick.css" rel="stylesheet">
+  <!-- Slick CSS -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+  <link href="https://unpkg.com/lucide-static@latest/font/lucide.css" rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="./lightbox.js"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .arrow-animate { display: inline-block; transition: transform 0.3s ease; }
+    .btn-animate:hover .arrow-animate { transform: rotate(360deg); }
+
+    /* --- Reusable Animations --- */
+    .fade-left { opacity: 0; transform: translateX(-100px); }
+    .slide-up { opacity: 0; transform: translateY(80px); }
+    .rotate-in { opacity: 0; transform: rotate(45deg); }
+    .counter-num { font-weight: bold; }
+
+    .fade-left.active { text-decoration: underline; }
+
+    /* Navbar Responsive */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 10px;
+    }
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: #ffffff;
+      margin: 3px 0;
+      transition: 0.3s;
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+      .nav-links {
+        position: fixed;
+        right: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: #f8f7ec;
+        width: 250px;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+        padding: 20px 0;
+        height: calc(100vh - 70px);
+        z-index: 1001;
+      }
+      .nav-links.active {
+        right: 0;
+        display: flex !important;
+      }
+      .nav-links a {
+        margin: 10px 0;
+      }
+    }
+
+    /* Card hover effect */
+    .card-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      background: linear-gradient(135deg, #f8f7ec 0%, #e8e6d9 100%);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: pointer;
+    }
+
+    .card-wrap img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card-wrap:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    .card-wrap:hover img {
+      transform: scale(1.1);
+    }
+
+    .project-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(167, 139, 63, 0.9);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .card-wrap:hover .project-overlay {
+      opacity: 1;
+    }
+
+    .project-overlay h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .project-overlay p {
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .projects-section { padding: 140px 10% 80px; max-width: 1200px; margin: 0 auto; text-align: center; }
+    .projects-section h4 { font-size: 1.75rem; font-weight: 500; letter-spacing: 2px; color: #5a512f; margin-bottom: 10px; text-transform: uppercase; opacity: 0; transform: translateY(20px);}
+    .projects-section h2 { font-size: 3rem; font-weight: 300; line-height: 1.2; margin-bottom: 40px; color: #222; opacity: 0; transform: translateY(20px);}
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+    .project-card {
+      background: #563329; color: #fefde6; padding: 25px 20px 20px 20px;
+      border-radius: 12px; min-height: 280px; text-align: center;
+      opacity: 0; transform: translateY(50px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .project-card img { width: 100px; height: 100px; object-fit: contain; object-position: center; margin-bottom: 15px; background: #fff; padding: 8px; border-radius: 10px; }
+    .project-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .project-card p { font-size: 0.9rem; color: #ddd; line-height: 1.4; flex-grow: 1; margin-bottom: 15px; }
+  </style>
+</head>
+<body class="bg-[#f8f7ec] text-[#222] font-sans">
+
+  <!-- Navbar -->
+  <header id="navbar">
+  <nav class="flex justify-between items-center w-full px-4 md:px-8">
+      <div class="logo">
+        <a href="./index.html"><img src="./assets/images/sadialogo.png" class="h-12 w-12 md:h-16 md:w-16"></a>
+      </div>
+    <div class="nav-links mobile hidden md:flex flex-col md:flex-row items-center gap-4">
+      <a href="./services.html">SERVICES</a>
+      <a href="./projects.html" class="active">PROJECTS</a>
+      <a href="./about.html">ABOUT ME</a>
+      <a href="./quote.html" class="btn-quote-dark btn-animate" style="color: black;">
+        GET A QUOTE
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+        </svg>
+      </a>
+    </div>
+    <div class="hamburger md:hidden">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative h-screen flex items-center justify-center">
+    <video autoplay muted loop playsinline id="background-video" class="absolute inset-0 w-full h-full object-cover z-0">
+      <source src="./assets/images/file.mp4" type="video/mp4">
+    </video>
+    <div class="relative z-10 text-left max-w-md md:max-w-lg md:mr-[300px]">
+      <h1 class="text-4xl md:text-6xl font-bold mb-4 text-white">My Projects</h1>
+      <p class="text-xl md:text-2xl mb-6 text-gray-200">Explore the digital solutions I've built</p>
+      <a href="./quote.html" class="btn-quote-dark btn-animate flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-black" style="width: 230px;">
+        GET A QUOTE
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="projects-section">
+    <h4>MY PROJECTS</h4>
+    <h2>Building Digital Solutions People Love</h2>
+    <div class="projects-grid">
+      <div class="project-card slide-up">
+        <img src="./assets/images/brandboosters.png" alt="Brand Boosteres">
+        <h3>Brand Boosteres</h3>
+        <p>Global branding and digital marketing solutions.</p>
+        <a href="https://brandboosteres.com/" target="_blank" class="btn-brown btn-animate mt-4">
+          VIEW PROJECT
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="project-card slide-up">
+        <img src="./assets/images/bcafe.png" alt="Broast Café">
+        <h3>Broast Café</h3>
+        <p>Restaurant website for authentic foods in Bangladesh.</p>
+        <a href="https://broastcafe.com/" target="_blank" class="btn-brown btn-animate mt-4">
+          VIEW PROJECT
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="project-card slide-up">
+        <img src="./assets/images/sadias.png" alt="Sadia’s Kitchen">
+        <h3>Sadia’s Kitchen</h3>
+        <p>Culinary website showcasing traditional Bangladeshi recipes.</p>
+        <a href="https://www.sadiaskitchen.com/" target="_blank" class="btn-brown btn-animate mt-4">
+          VIEW PROJECT
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="project-card slide-up">
+        <img src="./assets/images/hobby.png" alt="Hobby Box Collectibles">
+        <h3>Hobby Box Collectibles</h3>
+        <p>Online marketplace for trading cards, collectibles, and hobby supplies with secure checkout and community features.</p>
+        <a href="https://www.hobbyboxcollectibles.com/" target="_blank" class="btn-brown btn-animate mt-4">
+          VIEW PROJECT
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="project-card slide-up">
+        <img src="./assets/images/first.png" alt="VCTC Cudahy">
+        <h3>VCTC Cudahy</h3>
+        <p>Educational institution website for community college programs.</p>
+        <a href="https://vctcudahy.com/" target="_blank" class="btn-brown btn-animate mt-4">
+          VIEW PROJECT
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="project-card slide-up">
+        <img src="./assets/images/sushi.png" alt="Sushi Restaurant">
+        <h3>Sushi Restaurant</h3>
+        <p>Authentic sushi restaurant website featuring menu, reservations, and online ordering.</p>
+        <a href="./sushi/sushi-restaurant.html" target="_blank" class="btn-brown btn-animate mt-4">
+          VIEW PROJECT
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="project-card slide-up">
+        <img src="./assets/images/car.png" alt="Car Website">
+        <h3>Car Website</h3>
+        <p>Comprehensive car dealership website with inventory, financing, and service information.</p>
+        <a href="./car/car_website.html" target="_blank" class="btn-brown btn-animate mt-4">
+          VIEW PROJECT
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="project-card slide-up">
+        <img src="./assets/images/pic (2).png" alt="Fashion Website">
+        <h3>Fashion Website</h3>
+        <p>Trendy fashion e-commerce site with collections, styling tips, and secure checkout.</p>
+        <a href="./fashion/fashion_website.html" target="_blank" class="btn-brown btn-animate mt-4">
+          VIEW PROJECT
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="project-card slide-up">
+        <img src="./assets/images/pic (3).png" alt="SuperShop">
+        <h3>SuperShop</h3>
+        <p>Online supermarket offering groceries, household items, and fast delivery.</p>
+        <a href="./supershop/supershop.html" target="_blank" class="btn-brown btn-animate mt-4">
+          VIEW PROJECT
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="project-card slide-up">
+        <img src="./assets/images/pic (1).png" alt="E-Learning">
+        <h3>E-Learning</h3>
+        <p>Interactive e-learning platform with courses, quizzes, and progress tracking.</p>
+        <a href="./elearning/elearning.html" target="_blank" class="btn-brown btn-animate mt-4">
+          VIEW PROJECT
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="project-card slide-up">
+        <img src="./assets/images/jaitun.png" alt="Jaituner Jaika Restoora">
+        <h3>Jaituner Jaika Restoora</h3>
+        <p>Restaurant website showcasing menu, services, and reservations.</p>
+        <a href="https://sadia99-code.github.io/Jaituner-Jaika-Restoora/" target="_blank" class="btn-brown btn-animate mt-4">
+          VIEW PROJECT
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+    <!-- Footer -->
+  <footer class="footer-main" style="background-color: #563329; color: white; text-align: center;">
+    <div class="footer-brand mb-5" style="font-weight: 400;">SADIA ISLAM</div>
+    <div class="footer-columns">
+      <div class="footer-column">
+        <ul class="mt-5">
+          <li><a href="./services.html" style="font-weight: 400 !important; font-size: 15px !important;">SERVICES</a></li>
+          <li><a href="./projects.html" style="font-weight: 400 !important; font-size: 15px !important;">PROJECTS</a></li>
+          <li><a href="./about.html" style="font-weight: 400 !important; font-size: 15px !important;">ABOUT ME</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h6 class="mb-4">ADDRESS</h6>
+        <p>CHITTAGONG, BANGLADESH</p>
+        <p>+880-1881875813</p>
+        <p>sadia.islam.si42@gmail.com</p>
+      </div>
+      <div class="footer-column socials">
+        <h6 class="mb-4">SOCIALS</h6>
+        <a style="margin-left: 105px; text-align: center;" href="https://www.facebook.com/sadia.ashraf2809">Facebook</a>
+        <a style="margin-left: 105px; text-align: center;" href="">Instagram</a>
+        <a style="margin-left: 105px; text-align: center;" href="">LinkedIn</a>
+      </div>
+      <div class="footer-column inquiries">
+        <h6 class="mb-4">INQUIRIES</h6>
+        <a href="./quote.html" class="btn-quote-dark btn-animate mt-5 ms-5">GET A QUOTE
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+  <div class="footer-bottom-inner">
+    <a href="./privacy-policy.html">Privacy Policy</a>
+    <a href="./accessibility-statement.html">Accessibility Statement</a>
+    <p class="mt-4">© 2025 Sadia Islam. All rights reserved.</p>
+  </div>
+</div>
+
+  </footer>
+
+  <!-- GSAP Animations -->
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Header fade in
+    gsap.from("header", { y: -80, opacity: 0, duration: 1 });
+
+    // Hero section sequential animations
+    const heroTl = gsap.timeline();
+    heroTl.fromTo("#hero h1", {x: -100, opacity: 0}, {x: 0, opacity: 1, duration: 0.8})
+      .fromTo("#hero p", {x: -100, opacity: 0}, {x: 0, opacity: 1, duration: 0.8})
+      .fromTo("#hero a", {y: 50, opacity: 0}, {y: 0, opacity: 1, duration: 0.8}, "-=0.5");
+
+    // Animate headings
+    gsap.to(".projects-section h4", { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.2 });
+    gsap.to(".projects-section h2", { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.4 });
+
+    // Animate project cards with stagger
+    gsap.utils.toArray(".project-card").forEach((card, i) => {
+      gsap.fromTo(card, { y: 50, opacity: 0 }, {
+        scrollTrigger: { trigger: card, start: "top 85%" },
+        y: 0,
+        opacity: 1,
+        duration: 0.7,
+        ease: "power3.out",
+        delay: i * 0.1 // Optimized stagger for speed
+      });
+
+      // Hover effect
+      card.addEventListener("mouseenter", () => {
+        gsap.to(card, { scale: 1.05, boxShadow: "0 20px 40px rgba(0,0,0,0.5)", duration: 0.4, ease: "power3.out" });
+      });
+      card.addEventListener("mouseleave", () => {
+        gsap.to(card, { scale: 1, boxShadow: "0 5px 15px rgba(0,0,0,0.2)", duration: 0.3, ease: "power2.inOut" });
+      });
+    });
+
+    // Footer animation on scroll
+    gsap.from("footer", {
+      scrollTrigger: { trigger: "footer", start: "top 90%" },
+      y: 50,
+      opacity: 0,
+      duration: 1,
+      ease: "power3.out"
+    });
+
+    // Hamburger menu toggle
+    const hamburger = document.querySelector(".hamburger");
+    const navLinks = document.querySelector(".nav-links");
+
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+  </script>
+
+
+</body>
+</html>
+

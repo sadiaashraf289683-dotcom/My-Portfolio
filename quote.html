@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Get a Quote | Sadia Islam - Full Stack Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link href="./assets/css/style.css" rel="stylesheet">
+  <link href="./assets/css/button-themes.css" rel="stylesheet">
+  <link href="./assets/css/footer.css" rel="stylesheet">
+  <link href="./assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="./assets/css/slick.css" rel="stylesheet">
+  <!-- Slick CSS -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+  <link href="https://unpkg.com/lucide-static@latest/font/lucide.css" rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="./lightbox.js"></script>
+
+  <style>
+    /* Media Queries for Responsiveness */
+
+    /* Tablet and Mobile */
+    @media (max-width: 768px) {
+      /* Navbar */
+      #navbar {
+        padding: 15px 20px;
+      }
+      .hamburger {
+        display: flex;
+      }
+      .nav-links {
+        display: none;
+      }
+      .nav-links.active {
+        display: flex !important;
+      }
+      #navbar .nav-links a {
+        color: white;
+      }
+
+      /* Hero */
+      #hero h2 {
+        font-size: 2.5rem;
+      }
+      #hero p {
+        font-size: 1.5rem;
+      }
+      /* Hero text positioning */
+      #hero .hero-text {
+        margin-right: 0;
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+        max-width: 90%;
+      }
+      #hero .hero-img {
+        display: none;
+      }
+
+      /* Footer */
+      .footer-columns {
+        flex-direction: column;
+        gap: 20px;
+      }
+      .footer-column {
+        text-align: center;
+      }
+      .footer-column a {
+        margin-left: 0;
+        display: block;
+        text-align: center;
+      }
+      .footer-bottom-inner {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+    }
+
+    /* Mobile Only */
+    @media (max-width: 480px) {
+      /* Navbar */
+      #navbar {
+        padding: 10px 15px;
+      }
+      #navbar img {
+        height: 50px;
+        width: 50px;
+      }
+
+      /* Hero */
+      #hero h2 {
+        font-size: 2rem;
+      }
+      #hero p {
+        font-size: 1.25rem;
+      }
+
+      /* Sections Padding */
+      #hero {
+        padding: 20px;
+      }
+    }
+
+    /* Quote Form Styles */
+    .quote-form input, .quote-form select {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #ddd;
+      color: #563329;
+      padding: 12px;
+      border-radius: 8px;
+      width: 100%;
+      margin-bottom: 10px;
+      transition: all 0.3s ease;
+    }
+    .quote-form input:focus, .quote-form select:focus {
+      outline: none;
+      border-color: #563329;
+      box-shadow: 0 0 0 2px rgba(86, 51, 41, 0.2);
+    }
+    .quote-form textarea {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid #ddd;
+      color: #563329;
+      padding: 12px;
+      border-radius: 8px;
+      width: 100%;
+      height: 120px;
+      resize: vertical;
+      margin-bottom: 10px;
+      transition: all 0.3s ease;
+    }
+    .quote-form textarea:focus {
+      outline: none;
+      border-color: #563329;
+      box-shadow: 0 0 0 2px rgba(86, 51, 41, 0.2);
+    }
+  </style>
+
+</head>
+<body class="bg-[#f8f7ec] text-[#222] font-sans">
+
+  <!-- Navbar -->
+  <header id="navbar">
+  <nav class="flex justify-between items-center w-full px-4 md:px-8">
+      <div class="logo">
+        <a href="./index.html"><img src="./assets/images/sadialogo.png" class="h-12 w-12 md:h-16 md:w-16"></a>
+      </div>
+    <div class="nav-links mobile hidden md:flex flex-col md:flex-row items-center gap-4">
+      <a href="./services.html">SERVICES</a>
+      <a href="./projects.html">PROJECTS</a>
+      <a href="./about.html">ABOUT ME</a>
+      <a href="./quote.html" class="btn-quote-dark btn-animate active" style="color: black;">
+        GET A QUOTE
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+        </svg>
+      </a>
+    </div>
+    <div class="hamburger md:hidden">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section with Quote Form -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center">
+    <video autoplay muted loop playsinline id="background-video" class="absolute inset-0 w-full h-full object-cover z-0">
+      <source src="./assets/images/file.mp4" type="video/mp4">
+    </video>
+    <div class="relative z-10 flex items-center justify-center w-full max-w-6xl mx-auto px-8 py-16">
+      <div class="hero-text text-left mr-8 flex-1  py-16">
+        <h2 class="text-4xl md:text-6xl font-bold mb-4 text-white fade-left">Have a project, idea, or question? Share your query, and I’ll be happy to help.</h2>
+        <p class="text-xl md:text-2xl mb-6 text-gray-200 fade-left">I typically respond within 24–48 hours.</p>
+        <form class="quote-form fade-left" action="#" method="post">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <input type="text" name="first_name" placeholder="First name *" required>
+            <input type="text" name="last_name" placeholder="Last name *" required>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <input type="email" name="email" placeholder="Email *" required>
+            <input type="text" name="subject" placeholder="Subject">
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            <select name="timeline" required>
+              <option value="" disabled selected>When are you looking to start?</option>
+              <option value="immediately">Immediately</option>
+              <option value="1-2-weeks">1-2 Weeks</option>
+              <option value="1-month">1 Month</option>
+              <option value="flexible">Flexible</option>
+            </select>
+            <input type="text" name="project_type" placeholder="What do you want to build/remodel?">
+          </div>
+          <textarea name="message" placeholder="Tell me more about your project..."></textarea>
+          <button type="submit" class="btn-brown btn-animate flex items-center gap-2 px-6 py-3 rounded-lg font-semibold" aria-label="Submit your project request form">
+            GET A QUOTE
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate" viewBox="0 0 16 16">
+              <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+      <div class="hero-img relative z-10 flex-1 flex justify-center">
+        <img class="max-h-96 rounded-lg shadow-lg rotate-in" src="./assets/images/pic (2).jpg" alt="Sadia Islam working on a design project">
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- Footer -->
+    <!-- Footer -->
+  <footer class="footer-main" style="background-color: #563329; color: white; text-align: center;">
+    <div class="footer-brand mb-5" style="font-weight: 400;">SADIA ISLAM</div>
+    <div class="footer-columns">
+      <div class="footer-column">
+        <ul class="mt-5">
+          <li><a href="./services.html" style="font-weight: 400 !important; font-size: 15px !important;">SERVICES</a></li>
+          <li><a href="./projects.html" style="font-weight: 400 !important; font-size: 15px !important;">PROJECTS</a></li>
+          <li><a href="./about.html" style="font-weight: 400 !important; font-size: 15px !important;">ABOUT ME</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h6 class="mb-4">ADDRESS</h6>
+        <p>CHITTAGONG, BANGLADESH</p>
+        <p>+880-1881875813</p>
+        <p>sadia.islam.si42@gmail.com</p>
+      </div>
+      <div class="footer-column socials">
+        <h6 class="mb-4">SOCIALS</h6>
+        <a style="margin-left: 105px; text-align: center;" href="https://www.facebook.com/sadia.ashraf2809">Facebook</a>
+        <a style="margin-left: 105px; text-align: center;" href="">Instagram</a>
+        <a style="margin-left: 105px; text-align: center;" href="">LinkedIn</a>
+      </div>
+      <div class="footer-column inquiries">
+        <h6 class="mb-4">INQUIRIES</h6>
+        <a href="./quote.html" class="btn-quote-dark btn-animate mt-5 ms-5">GET A QUOTE
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+  <div class="footer-bottom-inner">
+    <a href="./privacy-policy.html">Privacy Policy</a>
+    <a href="./accessibility-statement.html">Accessibility Statement</a>
+    <p class="mt-4">© 2025 Sadia Islam. All rights reserved.</p>
+  </div>
+</div>
+
+  </footer>
+
+  <!-- GSAP Animations -->
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Fade Left
+    gsap.utils.toArray(".fade-left").forEach(el => {
+      gsap.fromTo(el, {x: -100, opacity: 0}, {x: 0, opacity: 1, duration: 0.8, scrollTrigger:{trigger: el, start: "top 85%"}});
+    });
+
+    // Rotate In
+    gsap.utils.toArray(".rotate-in").forEach(el => {
+      gsap.fromTo(el, {rotation: 45, opacity: 0}, {rotation: 0, opacity: 1, duration: 1, ease:"power2.out", scrollTrigger:{trigger: el, start: "top 85%"}});
+    });
+
+    // Hero sequential animations
+    const heroTl = gsap.timeline();
+    heroTl.fromTo("#hero h1", {x: -100, opacity: 0}, {x: 0, opacity: 1, duration: 0.8})
+      .fromTo("#hero p", {x: -100, opacity: 0}, {x: 0, opacity: 1, duration: 0.8})
+      .fromTo("#hero form", {y: 50, opacity: 0}, {y: 0, opacity: 1, duration: 0.8})
+      .fromTo("#hero img", {scale: 0.8, opacity: 0}, {scale: 1, opacity: 1, duration: 0.8}, "-=0.5");
+
+    // Floating animation for form inputs
+    document.querySelectorAll(".quote-form input, .quote-form select, .quote-form textarea").forEach(el => {
+      let tl = gsap.timeline({ paused: true });
+      tl.to(el, { y: -5, boxShadow: "0 8px 15px rgba(0,0,0,0.2)", duration: 0.3 });
+      el.addEventListener("mouseenter", () => tl.play());
+      el.addEventListener("mouseleave", () => tl.reverse());
+    });
+  </script>
+
+  <!-- Hamburger Menu JavaScript -->
+  <script>
+    $('.hamburger').click(function(){
+      $('.nav-links').toggleClass('active');
+    });
+  </script>
+</body>
+</html>
+

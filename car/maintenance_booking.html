@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Maintenance Service - Luxury Cars</title>
+    <link rel="icon" type="image/png" href="../assets/images/favcaricon.png">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+<body class="car-page">
+    <header class="glass-header">
+        <nav>
+            <div class="logo">
+                <h1><a href="car_website.html">LuxuryCars</a></h1>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="car_website.html#home">Home</a></li>
+                <li><a href="car_website.html#models">Models</a></li>
+                <li><a href="car_website.html#services">Services</a></li>
+                <li><a href="car_website.html#about">About</a></li>
+                <li><a href="car_website.html#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main style="padding-top: 100px;">
+        <div class="booking-container">
+            <div class="booking-header glass-card">
+                <div class="service-icon">
+                    <i class="fas fa-wrench"></i>
+                </div>
+                <h1>Book Maintenance Service</h1>
+                <p>Schedule your premium maintenance service with our expert technicians</p>
+            </div>
+
+            <div class="booking-form-container glass-card">
+                <form id="maintenanceBookingForm" class="booking-form">
+                    <div class="form-sections">
+                        <div class="form-section">
+                            <h3>Personal Information</h3>
+                            <div class="form-group">
+                                <label for="fullName">Full Name</label>
+                                <input type="text" id="fullName" required>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" required>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" required>
+                                <div class="error-message"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Vehicle Information</h3>
+                            <div class="form-group">
+                                <label for="carModel">Car Model</label>
+                                <select id="carModel" required>
+                                    <option value="">Select your car model</option>
+                                    <option value="luxury-sedan">Luxury Sedan</option>
+                                    <option value="sports-car">Sports Car</option>
+                                    <option value="luxury-suv">Luxury SUV</option>
+                                </select>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="servicePackage">Service Package</label>
+                                <select id="servicePackage" required>
+                                    <option value="">Select service package</option>
+                                    <option value="essential">Essential Care - $499</option>
+                                    <option value="premium">Premium Care - $899</option>
+                                    <option value="ultimate">Ultimate Care - $1,499</option>
+                                </select>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="additionalServices">Additional Services</label>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="oilChange" value="oil-change">
+                                    <label for="oilChange">Oil Change ($199)</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="brakeService" value="brake-service">
+                                    <label for="brakeService">Brake Service ($299)</label>
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="batteryService" value="battery-service">
+                                    <label for="batteryService">Battery Service ($149)</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Appointment Details</h3>
+                            <div class="form-group">
+                                <label for="serviceDate">Preferred Date</label>
+                                <input type="text" id="serviceDate" class="datepicker" required>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="serviceTime">Preferred Time</label>
+                                <select id="serviceTime" required>
+                                    <option value="">Select time slot</option>
+                                    <option value="09:00">9:00 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="13:00">1:00 PM</option>
+                                    <option value="14:00">2:00 PM</option>
+                                    <option value="15:00">3:00 PM</option>
+                                </select>
+                                <div class="error-message"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="notes">Special Requests or Notes</label>
+                                <textarea id="notes" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section terms-section">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="terms" required>
+                            <label for="terms">I agree to the terms and conditions</label>
+                            <div class="error-message"></div>
+                        </div>
+                    </div>
+
+                    <div class="booking-summary glass-card">
+                        <h3>Booking Summary</h3>
+                        <div id="summaryContent">
+                            <!-- Summary will be populated by JavaScript -->
+                        </div>
+                        <div class="total-price">
+                            <span>Total:</span>
+                            <span id="totalAmount">$0</span>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="submit-button">Confirm Booking</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Success Message Modal -->
+        <div id="successModal" class="modal">
+            <div class="modal-content glass-card success-content">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Booking Confirmed!</h2>
+                <p>Your maintenance service has been scheduled successfully.</p>
+                <div class="booking-details">
+                    <p>Booking Reference: <span id="bookingReference"></span></p>
+                    <p>We have sent a confirmation email to <span id="confirmationEmail"></span></p>
+                </div>
+                <button onclick="closeSuccessModal()" class="close-button">Close</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="glass-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Visit Us</h3>
+                <p>123 Luxury Lane</p>
+                <p>Beverly Hills, CA 90210</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Phone: (555) 123-4567</p>
+                <p>Email: service@luxurycars.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LuxuryCars. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="./js/maintenance-booking.js"></script>
+</body>
+</html> 
+

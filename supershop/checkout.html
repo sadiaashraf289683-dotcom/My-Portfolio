@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - SuperShop</title>
+    <link rel="stylesheet" href="./css/supershop.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="./assets/images/supershop_favicon.png" type="image/x-icon" />
+    <style>
+        .checkout-page {
+            padding: 40px 0;
+            min-height: 80vh;
+        }
+
+        .checkout-page h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .checkout-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .checkout-form {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .form-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-row input {
+            width: 100%;
+        }
+
+        .checkout-form input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+            margin-bottom: 15px;
+        }
+
+        .checkout-form input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .checkout-form input::placeholder {
+            color: #999;
+        }
+
+        .place-order-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .place-order-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .place-order-btn:active {
+            transform: translateY(0);
+        }
+
+        .order-summary-sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            height: fit-content;
+        }
+
+        .order-summary-sidebar h3 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .summary-item span:first-child {
+            color: #666;
+            flex: 1;
+        }
+
+        .summary-item span:last-child {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #eee;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .checkout-page h2 {
+                font-size: 2rem;
+            }
+
+            .checkout-form,
+            .order-summary-sidebar {
+                padding: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .checkout-page {
+                padding: 20px 0;
+            }
+
+            .checkout-page h2 {
+                font-size: 1.8rem;
+                margin-bottom: 30px;
+            }
+
+            .checkout-form,
+            .order-summary-sidebar {
+                padding: 15px;
+            }
+
+            .place-order-btn {
+                padding: 12px 25px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <a href="./supershop.html" class="logo-link">
+                <img src="../assets/images/supershoplogo.png" alt="SuperShop Logo" />
+                <h1>SuperShop</h1>
+            </a>
+        </div>
+    </header>
+
+    <main class="container checkout-page">
+        <h2>Checkout</h2>
+        <div class="checkout-content">
+            <div class="checkout-form">
+                <form id="checkout-form">
+                    <section class="form-section">
+                        <h3>Shipping Information</h3>
+                        <div class="form-row">
+                            <input type="text" placeholder="First Name" required>
+                            <input type="text" placeholder="Last Name" required>
+                        </div>
+                        <input type="text" placeholder="Address" required>
+                        <input type="text" placeholder="Apartment, suite, etc. (optional)">
+                        <div class="form-row">
+                            <input type="text" placeholder="City" required>
+                            <input type="text" placeholder="Postal Code" required>
+                        </div>
+                    </section>
+
+                    <section class="form-section">
+                        <h3>Payment Details</h3>
+                        <input type="text" placeholder="Card Number" required>
+                        <input type="text" placeholder="Name on Card" required>
+                        <div class="form-row">
+                            <input type="text" placeholder="Expiration Date (MM/YY)" required>
+                            <input type="text" placeholder="CVV" required>
+                        </div>
+                    </section>
+                    
+                    <button type="submit" class="place-order-btn">Place Order</button>
+                </form>
+            </div>
+            <div class="order-summary-sidebar">
+                 <h3>Your Order</h3>
+                 <div id="summary-items">
+                    <!-- Order summary items will be here -->
+                 </div>
+                 <div class="summary-row total-row">
+                    <span>Total</span>
+                    <span id="summary-total">$0.00</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2024 SuperShop. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const summaryItemsContainer = document.getElementById('summary-items');
+            const summaryTotalEl = document.getElementById('summary-total');
+
+            const params = new URLSearchParams(window.location.search);
+            const productName = params.get('name');
+            const productPrice = params.get('price');
+            
+            if (productName && productPrice) {
+                 const itemHTML = `
+                    <div class="summary-item">
+                        <span>${productName}</span>
+                        <span>${productPrice}</span>
+                    </div>
+                `;
+                summaryItemsContainer.innerHTML = itemHTML;
+                summaryTotalEl.textContent = productPrice;
+            } else {
+                summaryItemsContainer.innerHTML = '<p>No items in your order.</p>';
+            }
+
+            document.getElementById('checkout-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                alert('Thank you for your order! It has been placed successfully.');
+                window.location.href = 'supershop.html';
+            });
+        });
+    </script>
+</body>
+</html> 
+

@@ -1,0 +1,193 @@
+/* Footer main container */
+.footer-main {
+  background-color: #f8f7ec;
+  padding: 40px 20px;
+  margin-top: 80px;
+  font-family: Arial, sans-serif;
+  color: #222;
+}
+
+/* Footer brand */
+.footer-brand {
+  font-weight: bold;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+/* Footer columns container */
+.footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+/* Individual footer column */
+.footer-column {
+  flex: 1 1 200px;
+}
+
+/* Footer column headings */
+.footer-column h3 {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* Footer column links */
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 8px;
+}
+
+.footer-column ul li a {
+  text-decoration: none;
+  color: #f1e9e9;
+  transition: color 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+  color: #555;
+}
+
+/* Footer socials and inquiries */
+.footer-column.socials p,
+.footer-column.inquiries button {
+  margin-bottom: 8px;
+}
+
+/* Footer inquiries button */
+.footer-column.inquiries button {
+  background-color: #222;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.footer-column.inquiries button:hover {
+  background-color: #555;
+}
+
+/* Footer bottom flex container */
+.footer-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;  /* Keep some padding inside */
+  width: 100%;         /* Full width */
+  max-width: none !important; /* Remove fixed width */
+  flex-wrap: nowrap;
+
+}
+
+/* Media Queries for Footer */
+@media (max-width: 768px) {
+  .footer-columns {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .footer-bottom-inner {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+}
+
+
+/* Ensure footer-bottom-bar takes full width */
+.footer-bottom-bar {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* Left side links inline */
+.footer-bottom-left {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-bottom-left a {
+  text-decoration: none;
+  color: #222;
+  white-space: nowrap;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.footer-bottom-left a:hover {
+  color: #555;
+}
+
+/* Right side copyright text */
+.footer-bottom-right p {
+  margin: 0;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  color: #666;
+  text-align: right;
+}
+/* Footer buttons */
+.footer{
+    background-color:#a78b3f ;
+}
+.footer-main .inquiries button {
+  background: #a78b3f;
+  color: #fff;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+.footer-main .inquiries button:hover {
+  background: #c4a95a;
+  color: #000;
+}
+.white-button{
+    display: inline-flex;               /* Align text & arrow */
+    align-items: center;
+    justify-content: center;
+    background-color:  #fff;;
+    gap: 8px;                           /* Space between text & arrow */                  /* White text */
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 12px 28px;
+    border-radius: 12px;                /* Rounded corners */
+    text-decoration: none;
+    transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+/* Footer white-button hover override */
+.footer-main .white-button:hover {
+    background-color: #d4af37; /* lighter gold */
+    color: #000; /* black text */
+}
+.footer-main .white-button svg{
+    transition: transform 0.3s ease;;
+}
+.footer-column h3{
+    font-weight: 400;
+}
+.footer-column p{
+    font-size: 15px;
+}
+ .white:hover svg {
+    transform: rotate(-360deg);
+  }
+ 
+  .socials a {
+    display: flex;
+    align-items: center;
+   
+  }

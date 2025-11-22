@@ -1,0 +1,323 @@
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #fff9e6;
+  color: #171200;
+  font-family:  sans-serif;
+  overflow-x: hidden;
+  }
+
+  /* Make header sticky */
+header {
+    position: sticky;
+    top: 0;                 /* Stick to top */
+    width: 100%;
+    background-color: #000; /* Solid background so content doesn't show through */
+    z-index: 1000;          /* Keep above all other elements */
+  }
+  
+/* Flex container for navbar */
+.navbar{
+    position: sticky;
+}
+/* Full-width navbar with no side gaps */
+.navbar-container {
+    display: flex;
+    background-color: #3c393000;
+    justify-content: space-between; /* Logo left, links right */
+    align-items: center;
+    width: 100%;          /* Full width */
+    padding: 20px 20px;       /* Small padding for breathing space */
+    margin: 0;             /* Remove margin */
+    box-sizing: border-box;/* Include padding in width */
+  }
+  
+  
+  /* Logo styles */
+  .logo a {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 1px;
+    padding-left: 50px;
+  }
+  
+  /* Nav links styling */
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  
+  .nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s ease in ease-in-out;
+  }
+  
+  .nav-links a:hover {
+    color: #d4af37; /* Gold hover */
+  }
+  .logo a:hover{
+    color: #a78b3f;
+  }
+  /* Button Base Style */
+.btn-quote-dark {
+    display: inline-flex;               /* Align text & arrow */
+    align-items: center;
+    justify-content: center;
+    gap: 8px;                           /* Space between text & arrow */
+    background-color: #af9642;          /* Olive background */
+    color: #fff;                        /* White text */
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 12px 28px;
+    border-radius: 12px;                /* Rounded corners */
+    text-decoration: none;
+    transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+  }
+  
+  /* SVG Icon Styling */
+  .btn-quote-dark svg {
+    transition: transform 0.3s ease;    /* Smooth rotation */
+  }
+  
+  /* Hover Effect */
+  .btn-quote-dark:hover {
+    background-color:#5d4e1f; 
+          /* Slightly lighter on hover */
+  }
+  
+  /* Rotate arrow on hover (-317deg ≈ 43deg clockwise) */
+  .btn-quote-dark:hover svg {
+    transform: rotate(-360deg);
+  }
+  
+
+/* About */
+#about {
+  max-width: 1100px;
+  margin: 120px auto 0;
+  padding: 0 32px;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+#about img {
+  width: 300px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+#about .subtitle {
+  font-size: 1.25rem;
+  margin-bottom: 20px;
+  letter-spacing: 0.05em;
+}
+
+/* Info Cards */
+#additional-info {
+  background: none;
+  padding: 60px 32px;
+  max-width: 1200px;
+  margin: 40px auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+}
+.info-card {
+  background: #7b6d40;
+  color: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Testimonials */
+#testimonials {
+  background: #171200;
+  color: #fff;
+  padding: 60px 32px;
+  max-width: 1200px;
+  margin: 40px auto;
+  border-radius: 12px;
+  text-align: center;
+}
+#testimonials h2 { font-weight: 300; margin-bottom: 40px; }
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  text-align: left;
+}
+.testimonial-grid .author {
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+/* Mission */
+#mission {
+  max-width: 1200px;
+  margin: 40px auto;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  padding: 60px 32px;
+}
+#mission img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+#mission h2 { font-weight: 300; font-size: 2.5rem; line-height: 1.1; }
+
+.testi-card{
+  border: 1px solid #ddd7d4;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: #000;
+}
+
+/* Responsive Design Media Queries */
+
+/* Mobile Styles */
+@media (max-width: 767px) {
+  /* Navbar */
+  .navbar-container {
+    padding: 20px 10px;
+  }
+  .logo a {
+    font-size: 1.5rem;
+    padding-left: 10px;
+  }
+  .nav-links {
+    gap: 20px;
+  }
+  .nav-links a {
+    font-size: 0.9rem;
+  }
+
+  /* About Section */
+  #about {
+    flex-direction: column;
+    gap: 20px;
+    padding: 0 20px;
+  }
+  #about img {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  /* Info Cards */
+  #additional-info {
+    padding: 40px 20px;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* Testimonials */
+  #testimonials {
+    padding: 40px 20px;
+  }
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  /* Mission */
+  #mission {
+    flex-direction: column;
+    gap: 20px;
+    padding: 40px 20px;
+  }
+  #mission img {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  /* Footer */
+  .footer-columns {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .footer-column.socials a,
+  .footer-column.inquiries button {
+    margin-left: 0;
+  }
+}
+
+/* Tablet Styles */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* About */
+  #about {
+    gap: 30px;
+    padding: 0 40px;
+  }
+
+  /* Info Cards */
+  #additional-info {
+    padding: 50px 40px;
+  }
+
+  /* Testimonials */
+  #testimonials {
+    padding: 50px 40px;
+  }
+
+  /* Mission */
+  #mission {
+    gap: 30px;
+    padding: 50px 40px;
+  }
+}
+
+/* Desktop Styles */
+@media (min-width: 1024px) {
+  /* About */
+  #about {
+    gap: 40px;
+    padding: 0 32px;
+  }
+
+  /* Info Cards */
+  #additional-info {
+    padding: 60px 32px;
+  }
+
+  /* Testimonials */
+  #testimonials {
+    padding: 60px 32px;
+  }
+
+  /* Mission */
+  #mission {
+    gap: 40px;
+    padding: 60px 32px;
+  }
+}
+
+/* General Responsive Fixes */
+#about img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
+
+#mission img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+}
+
+.info-card {
+  padding: 20px;
+}
+
+.testi-card {
+  padding: 15px;
+}
+

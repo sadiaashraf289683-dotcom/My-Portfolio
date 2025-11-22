@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sadia Islam | Privacy Policy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link href="./assets/css/style.css" rel="stylesheet">
+  <link href="./assets/css/button-themes.css" rel="stylesheet">
+  <link href="./assets/css/footer.css" rel="stylesheet">
+  <link href="./assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="./assets/css/slick.css" rel="stylesheet">
+  <!-- Slick CSS -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+  <link href="https://unpkg.com/lucide-static@latest/font/lucide.css" rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .arrow-animate { display: inline-block; transition: transform 0.3s ease; }
+    .btn-animate:hover .arrow-animate { transform: rotate(360deg); }
+
+    /* --- Reusable Animations --- */
+    .fade-left { opacity: 0; transform: translateX(-100px); }
+    .slide-up { opacity: 0; transform: translateY(80px); }
+    .rotate-in { opacity: 0; transform: rotate(45deg); }
+    .counter-num { font-weight: bold; }
+
+    /* Page layout & basic styles */
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      background: #f8f7ed;
+      color: #222;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Make room for a fixed navbar */
+    main {
+      max-width: 960px;
+      margin: 160px auto 120px auto; /* top margin avoids overlap with fixed navbar */
+      padding: 34px;
+      background-image: url('./assets/images/back.png');
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+    main::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5); /* Dark overlay for readability */
+      z-index: 1;
+    }
+    main > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    p, li {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #333;
+      margin-bottom: 14px;
+    }
+   #privacy p, #privacy li {
+      color: white;
+      text-align: left;
+    }
+    /* Footer base */
+    .footer-main {
+      background-color: #563329;
+      color: #fff;
+      text-align: center;
+    }
+    .footer-main a { color: #fff; }
+
+    /* Small helper for hover buttons if you want consistent hover visual */
+    .hover-scale {
+      transition: transform .24s ease, box-shadow .24s ease;
+    }
+    .hover-scale:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+    }
+
+    /* Make sure large text isn't clipped on small screens */
+    @media (max-width: 640px) {
+      main { margin: 120px 16px 80px 16px; padding: 24px; }
+      h2 { font-size: 1.5rem; }
+    }
+
+    /* Mobile Menu Styles */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: white;
+      margin: 3px 0;
+      transition: 0.3s;
+    }
+    .nav-links {
+      display: flex;
+    }
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+      .nav-links {
+        position: fixed;
+        right: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: #f8f7ec;
+        width: 250px;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+        padding: 20px 0;
+        height: calc(100vh - 70px);
+        z-index: 1001;
+      }
+      .nav-links.active {
+        right: 0;
+      }
+      .nav-links a {
+        margin: 10px 0;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#f8f7ec] text-[#222] font-sans">
+
+  <!-- Navbar -->
+  <header id="navbar" class="bg-none text-white fixed w-full top-0 z-50">
+    <nav class="flex justify-between items-center w-full px-4 md:px-8 py-3">
+      <div class="logo">
+        <a href="./index.html"><img src="./assets/images/sadialogo.png" class="h-12 w-12 md:h-16 md:w-16"></a>
+      </div>
+    <div class="nav-links mobile hidden md:flex flex-col md:flex-row items-center gap-4">
+        <a href="./services.html">SERVICES</a>
+        <a href="./projects.html">PROJECTS</a>
+        <a href="./about.html">ABOUT ME</a>
+        <a href="./quote.html" class="btn-quote-dark btn-animate flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-black" style="width: 230px;">
+          GET A QUOTE
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+          </svg>
+        </a>
+      </div>
+      <div class="hamburger md:hidden">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative h-screen flex items-center justify-center">
+    <video autoplay muted loop playsinline id="background-video" class="absolute inset-0 w-full h-full object-cover z-0">
+      <source src="./assets/images/file.mp4" type="video/mp4">
+    </video>
+    <div class="relative z-10 text-left mr-[300px]">
+      <h1 class="text-4xl md:text-6xl font-bold mb-4 text-white">Privacy Policy</h1>
+      <p class="text-xl md:text-2xl mb-6 text-gray-200">Your privacy is important to us</p>
+      <a href="./quote.html" class="btn-quote-dark btn-animate flex items-center gap-2 px-4 py-2 rounded-full font-semibold text-black" style="width: 230px;">
+        GET A QUOTE
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Main Privacy Content -->
+  <main id="privacy" role="main" aria-labelledby="privacy-heading">
+    <h1 id="privacy-heading">Privacy Policy</h1>
+
+    <p><strong>Your privacy is important to us.</strong> This privacy policy explains how we collect, use, and protect your personal information when you visit our website.</p>
+
+    <p><strong>Information We Collect:</strong> We may collect personal information such as your name, email address, and contact details when you fill out forms or contact us.</p>
+
+    <p><strong>How We Use Your Information:</strong> We use your information to respond to inquiries, provide services, and improve our website.</p>
+
+    <p><strong>Cookies:</strong> Our website may use cookies to enhance user experience. You can disable cookies in your browser settings if you prefer.</p>
+
+    <p><strong>Data Security:</strong> We implement security measures to protect your data from unauthorized access.</p>
+
+    <p><strong>Third-Party Services:</strong> We do not sell or share your personal information with third parties except as required by law.</p>
+
+    <p><strong>Changes to This Policy:</strong> We may update this privacy policy from time to time. Please review it periodically.</p>
+
+    <p>If you have any questions about this privacy policy, please <a href="mailto:sadia.islam.si42@gmail.com">contact us</a>.</p>
+  </main>
+
+    <!-- Footer -->
+  <footer class="footer-main" style="background-color: #563329; color: white; text-align: center;">
+    <div class="footer-brand mb-5" style="font-weight: 400;">SADIA ISLAM</div>
+    <div class="footer-columns">
+      <div class="footer-column">
+        <ul class="mt-5">
+          <li><a href="./services.html" style="font-weight: 400 !important; font-size: 15px !important;">SERVICES</a></li>
+          <li><a href="./projects.html" style="font-weight: 400 !important; font-size: 15px !important;">PROJECTS</a></li>
+          <li><a href="./about.html" style="font-weight: 400 !important; font-size: 15px !important;">ABOUT ME</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h6 class="mb-4" style="color: white;">ADDRESS</h6>
+        <p style="color: white;">CHITTAGONG, BANGLADESH</p>
+        <p style="color: white;">+880-1881875813</p>
+        <p style="color: white;">sadia.islam.si42@gmail.com</p>
+      </div>
+      <div class="footer-column socials">
+        <h6 class="mb-4" style="color: white;">SOCIALS</h6>
+        <a style="margin-left: 105px; text-align: center;" href="https://www.facebook.com/sadia.ashraf2809">Facebook</a>
+        <a style="margin-left: 105px; text-align: center;" href="">Instagram</a>
+        <a style="margin-left: 105px; text-align: center;" href="">LinkedIn</a>
+      </div>
+      <div class="footer-column inquiries">
+        <h6 class="mb-4" style="color: white;">INQUIRIES</h6>
+        <button class="white-button mt-5 ms-5" style="background-color: #fff; color: #af9642; border: 1px solid #af9642;padding: 12px 28px;border-radius: 50%; "
+          onmouseover="this.style.backgroundColor='#5d4e1f'; this.style.color='#fff'; this.querySelector('svg').style.transform='rotate(-360deg)'; this.querySelector('svg').style.transition='transform 0.6s ease';"
+          onmouseout="this.style.backgroundColor='#fff'; this.style.color='#af9642'; this.querySelector('svg').style.transform='rotate(0deg)';"
+          >GET A QUOTE
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"/>
+          </svg>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+  <div class="footer-bottom-inner">
+    <a href="./privacy-policy.html">Privacy Policy</a>
+    <a href="./accessibility-statement.html">Accessibility Statement</a>
+    <p class="mt-4" style="color: white;">© 2025 Sadia Islam. All rights reserved.</p>
+  </div>
+</div>
+
+  </footer>
+  <!-- Animations -->
+  <script>
+    // Respect user's reduced-motion preference
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!prefersReduced && typeof gsap !== "undefined") {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // Navbar drop-in
+      gsap.from("#navbar", {
+        y: -110,
+        opacity: 0,
+        duration: 0.9,
+        ease: "power4.out"
+      });
+
+      // Animate each textual child of main one-by-one from left with slight stagger
+      const textEls = gsap.utils.toArray("#privacy h2, #privacy p, #privacy li, #privacy strong, #privacy a");
+      textEls.forEach((el, i) => {
+        gsap.from(el, {
+          x: -80,
+          opacity: 0,
+          duration: 0.62,
+          delay: i * 0.04,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 90%",
+            toggleActions: "play none none none"
+          }
+        });
+      });
+
+      // Footer slide up
+      gsap.from(".footer-main", {
+        y: 50,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".footer-main",
+          start: "top 95%",
+          toggleActions: "play none none none"
+        }
+      });
+    } else {
+      // If reduced-motion is preferred or GSAP missing, ensure content is visible and accessible.
+      // No JS animations will run.
+      console.info("Animations disabled due to user preference or missing GSAP.");
+    }
+  </script>
+
+  <!-- Hamburger Menu JavaScript -->
+  <script>
+    $('.hamburger').click(function(){
+      $('.nav-links').toggleClass('active');
+    });
+  </script>
+</body>
+</html>
+
+

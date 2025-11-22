@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Details - Luxury Cars</title>
+    <link rel="icon" type="image/png" href="../assets/images/favcaricon.png">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="car-page">
+    <header class="glass-header">
+        <nav>
+            <div class="logo">
+                <h1><a href="car_website.html" style="text-decoration: none; color: inherit;">LuxuryCars</a></h1>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="car_website.html#home">Home</a></li>
+                <li><a href="car_website.html#models">Models</a></li>
+                <li><a href="car_website.html#services">Services</a></li>
+                <li><a href="car_website.html#about">About</a></li>
+                <li><a href="car_website.html#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main style="padding-top: 100px;">
+        <div class="car-details-container">
+            <div class="car-details glass-card" id="luxury-sedan" style="display: none;">
+                <div class="car-details-grid">
+                    <div class="car-images">
+                        <img src="../assets/images/luxury-sedan.jpg" alt="Luxury Sedan" class="main-image">
+                        <div class="image-gallery">
+                            <img src="../assets/images/luxury-sedan-interior.jpg" alt="Interior">
+                            <img src="../assets/images/luxury-sedan-rear.jpg" alt="Rear View">
+                            <img src="../assets/images/luxury-sedan-side.jpg" alt="Side View">
+                        </div>
+                    </div>
+                    <div class="car-info">
+                        <h2>Luxury Sedan</h2>
+                        <p class="price">Starting from $75,000</p>
+                        <div class="specs">
+                            <h3>Specifications</h3>
+                            <ul>
+                                <li><i class="fas fa-tachometer-alt"></i> 0-60 mph: 4.5s</li>
+                                <li><i class="fas fa-horse"></i> 400 HP</li>
+                                <li><i class="fas fa-gas-pump"></i> 25 MPG</li>
+                                <li><i class="fas fa-cog"></i> 8-Speed Automatic</li>
+                                <li><i class="fas fa-car"></i> All-Wheel Drive</li>
+                                <li><i class="fas fa-road"></i> Adaptive Suspension</li>
+                            </ul>
+                        </div>
+                        <div class="features-list">
+                            <h3>Features</h3>
+                            <ul>
+                                <li>Premium Leather Interior</li>
+                                <li>Panoramic Sunroof</li>
+                                <li>Advanced Driver Assistance</li>
+                                <li>Premium Sound System</li>
+                                <li>Wireless Charging</li>
+                                <li>Climate Controlled Seats</li>
+                            </ul>
+                        </div>
+                        <a href="test_drive.html?car=luxury-sedan" class="cta-button">Schedule Test Drive</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-details glass-card" id="sports-car" style="display: none;">
+                <div class="car-details-grid">
+                    <div class="car-images">
+                        <img src="../assets/images/sports-car.jpg" alt="Sports Car" class="main-image">
+                        <div class="image-gallery">
+                            <img src="../assets/images/sports-car-interior.jpg" alt="Interior">
+                            <img src="../assets/images/sports-car-rear.jpg" alt="Rear View">
+                            <img src="../assets/images/sports-car-side.jpg" alt="Side View">
+                        </div>
+                    </div>
+                    <div class="car-info">
+                        <h2>Sports Car</h2>
+                        <p class="price">Starting from $95,000</p>
+                        <div class="specs">
+                            <h3>Specifications</h3>
+                            <ul>
+                                <li><i class="fas fa-tachometer-alt"></i> 0-60 mph: 3.2s</li>
+                                <li><i class="fas fa-horse"></i> 550 HP</li>
+                                <li><i class="fas fa-gas-pump"></i> 22 MPG</li>
+                                <li><i class="fas fa-cog"></i> 7-Speed Dual-Clutch</li>
+                                <li><i class="fas fa-car"></i> Rear-Wheel Drive</li>
+                                <li><i class="fas fa-road"></i> Sport Suspension</li>
+                            </ul>
+                        </div>
+                        <div class="features-list">
+                            <h3>Features</h3>
+                            <ul>
+                                <li>Carbon Fiber Interior</li>
+                                <li>Sport Bucket Seats</li>
+                                <li>Launch Control</li>
+                                <li>Performance Data Recorder</li>
+                                <li>Sport Exhaust System</li>
+                                <li>Track Mode</li>
+                            </ul>
+                        </div>
+                        <a href="test_drive.html?car=sports-car" class="cta-button">Schedule Test Drive</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="car-details glass-card" id="luxury-suv" style="display: none;">
+                <div class="car-details-grid">
+                    <div class="car-images">
+                        <img src="../assets/images/suv.jpg" alt="Luxury SUV" class="main-image">
+                        <div class="image-gallery">
+                            <img src="../assets/images/suv-interior.jpg" alt="Interior">
+                            <img src="../assets/images/suv-rear.jpg" alt="Rear View">
+                            <img src="../assets/images/suv-side.jpg" alt="Side View">
+                        </div>
+                    </div>
+                    <div class="car-info">
+                        <h2>Luxury SUV</h2>
+                        <p class="price">Starting from $85,000</p>
+                        <div class="specs">
+                            <h3>Specifications</h3>
+                            <ul>
+                                <li><i class="fas fa-tachometer-alt"></i> 0-60 mph: 5.0s</li>
+                                <li><i class="fas fa-horse"></i> 375 HP</li>
+                                <li><i class="fas fa-gas-pump"></i> 28 MPG</li>
+                                <li><i class="fas fa-cog"></i> 9-Speed Automatic</li>
+                                <li><i class="fas fa-car"></i> All-Wheel Drive</li>
+                                <li><i class="fas fa-road"></i> Air Suspension</li>
+                            </ul>
+                        </div>
+                        <div class="features-list">
+                            <h3>Features</h3>
+                            <ul>
+                                <li>Third Row Seating</li>
+                                <li>Hands-Free Liftgate</li>
+                                <li>360° Camera System</li>
+                                <li>Premium Sound System</li>
+                                <li>Rear Entertainment System</li>
+                                <li>Off-Road Mode</li>
+                            </ul>
+                        </div>
+                        <a href="test_drive.html?car=luxury-suv" class="cta-button">Schedule Test Drive</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="glass-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Visit Us</h3>
+                <p>123 Luxury Lane</p>
+                <p>Beverly Hills, CA 90210</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Phone: (555) 123-4567</p>
+                <p>Email: info@luxurycars.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LuxuryCars. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="./js/app.js"></script>
+    <script src="./js/gallery.js"></script>
+    <script>
+        // Get the car ID from the URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const carId = urlParams.get('car');
+        
+        // Show the corresponding car details
+        if (carId) {
+            document.querySelectorAll('.car-details').forEach(el => el.style.display = 'none');
+            const carElement = document.getElementById(carId);
+            if (carElement) {
+                carElement.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html> 
+

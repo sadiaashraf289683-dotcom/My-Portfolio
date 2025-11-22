@@ -1,0 +1,188 @@
+/* Responsive Styles for Sushi Restaurant */
+
+/* Hamburger Menu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    z-index: 1001;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: #f8f9fa;
+    margin: 3px 0;
+    transition: 0.3s;
+    border-radius: 2px;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
+
+/* General Responsive Rules */
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+    }
+
+    .nav-bar1 nav {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .nav-bar1 nav ul.nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 250px;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.95);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.3s ease;
+        z-index: 1000;
+        padding: 0;
+        margin: 0;
+        gap: 2rem;
+    }
+
+    .nav-bar1 nav ul.nav-links.active {
+        right: 0;
+    }
+
+    .nav-bar1 nav ul.nav-links li {
+        margin: 1rem 0;
+        list-style: none;
+    }
+
+    .nav-bar1 nav ul.nav-links li a {
+        color: #f8f9fa;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 1.2rem;
+        transition: color 0.3s ease;
+    }
+
+    .nav-bar1 nav ul.nav-links li a:hover {
+        color: #f9c846;
+    }
+
+    .restaurant-hero {
+        padding: 2rem 1rem;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .restaurant-hero h1 {
+        font-size: 2rem;
+    }
+
+    .restaurant-hero p {
+        font-size: 0.9rem;
+    }
+
+    .menu-cards {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .special-menu {
+        padding: 2rem 1rem;
+    }
+
+    .special-menu h2 {
+        font-size: 2rem;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 0.8rem;
+    }
+
+    /* Order Form Responsive */
+    .order-section {
+        padding: 1rem;
+        margin: 2rem auto;
+    }
+
+    .order-section h2 {
+        font-size: 1.8rem;
+    }
+
+    .order-form {
+        gap: 1rem;
+    }
+
+    .order-form input,
+    .order-form select,
+    .order-form textarea {
+        padding: 0.6rem;
+        font-size: 0.9rem;
+    }
+
+    .order-form button {
+        padding: 0.8rem;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-bar1 {
+        padding: 1rem;
+    }
+
+    .nav-bar1 nav h1 {
+        font-size: 1.3rem;
+    }
+
+    .restaurant-hero h4 {
+        font-size: 1rem;
+    }
+
+    .restaurant-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .restaurant-hero p {
+        font-size: 0.8rem;
+    }
+
+    .menu-item {
+        padding: 1rem;
+    }
+
+    .menu-item h3 {
+        font-size: 1.1rem;
+    }
+
+    .menu-item p {
+        font-size: 0.85rem;
+    }
+
+    .special-menu h2 {
+        font-size: 1.8rem;
+    }
+
+    .footer {
+        padding: 1.5rem 1rem;
+    }
+}

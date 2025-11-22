@@ -1,0 +1,203 @@
+/* Responsive Styles for Fashion Website */
+
+/* General Responsive Rules */
+@media (max-width: 768px) {
+    /* Header */
+    header nav {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    header nav ul {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    /* Hero Section */
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-description {
+        font-size: 1.1rem;
+    }
+
+    /* Products Grid */
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .product-card {
+        max-width: 100%;
+    }
+
+    /* About and Contact Sections */
+    .about-section,
+    .contact-section {
+        margin: 3rem auto;
+        padding: 2rem 1rem;
+    }
+
+    .about-section h2,
+    .contact-section h2 {
+        font-size: 2rem;
+    }
+
+    #contact-form {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Header */
+    header {
+        padding: 1rem;
+    }
+
+    header nav h1 {
+        font-size: 1.8rem;
+    }
+
+    /* Hero Section */
+    .hero {
+        padding: 0 1rem;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    /* Products Section */
+    .products-section {
+        margin: 3rem auto 2rem;
+        padding: 0 1rem;
+    }
+
+    .products-section h2 {
+        font-size: 2.2rem;
+    }
+
+    /* Order Section */
+    .order-section {
+        padding: 1rem;
+        margin: 2rem auto;
+    }
+
+    .order-section h2 {
+        font-size: 1.8rem;
+    }
+
+    .order-form {
+        gap: 1rem;
+    }
+
+    .order-form input,
+    .order-form select,
+    .order-form textarea {
+        padding: 0.6rem;
+        font-size: 0.9rem;
+    }
+
+    .order-form button {
+        padding: 0.8rem;
+        font-size: 1rem;
+    }
+
+    /* Footer */
+    footer {
+        padding: 1.5rem 1rem;
+    }
+}
+
+/* Hamburger Menu for Mobile */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        z-index: 1001;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 0.5rem;
+    }
+
+    .hamburger span {
+        display: block;
+        width: 25px;
+        height: 3px;
+        background: #fff;
+        margin: 5px 0;
+        transition: 0.3s;
+    }
+
+    .hamburger.active span:nth-child(1) {
+        transform: rotate(-45deg) translate(-5px, 6px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+        transform: rotate(45deg) translate(-5px, -6px);
+    }
+
+    header nav ul {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 250px;
+        height: 100vh;
+        background: rgba(121, 66, 74, 0.95);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.3s ease;
+        z-index: 1000;
+        padding: 0;
+        margin: 0;
+    }
+
+    header nav ul.active {
+        right: 0;
+    }
+
+    header nav ul li {
+        margin: 1rem 0;
+        list-style: none;
+    }
+
+    header nav ul li a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.2rem;
+    }
+
+    /* Hero Section Adjustments */
+    .hero {
+        height: auto;
+        min-height: 60vh;
+        padding: 4rem 1rem 2rem;
+    }
+
+    .hero a {
+        height: auto;
+        padding: 2rem 0;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .hero-description {
+        font-size: 1.1rem;
+        max-width: 90%;
+    }
+}

@@ -1,0 +1,67 @@
+/* Dark Get a Quote Button */
+    .btn-quote-dark {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--color_11);
+    color: black;
+    padding: 12px 2px;
+    width: 200px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    gap: 6px;
+    border: none;
+    cursor: pointer;
+    text-transform: none;
+    letter-spacing: 1.5px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.btn-quote-dark:hover {
+    background-color: var(--color_16);
+}
+
+
+.arrow-animate {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    transition: transform 0.3s ease; /* smooth roation */
+}
+
+.btn-quote-dark:hover .arrow-animate {
+    transform: rotate(-360deg);
+}
+
+/* Brown Button Theme */
+.btn-brown {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #563329;
+    color: white;
+    padding: 12px 2px;
+    width: 200px;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    gap: 6px;
+    border: none;
+    cursor: pointer;
+    text-transform: none;
+    letter-spacing: 1.5px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.btn-brown:hover {
+    background-color: #7b4a38;
+   
+}
+
+.btn-brown:hover .arrow-animate {
+    transform: rotate(-360deg);
+}

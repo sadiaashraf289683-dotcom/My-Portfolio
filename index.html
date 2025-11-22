@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sadia Islam | Full Stack Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link href="./assets/css/style.css" rel="stylesheet">
+  <link href="./assets/css/button-themes.css" rel="stylesheet">
+  <link href="./assets/css/footer.css" rel="stylesheet">
+  <link href="./assets/css/bootstrap.min.css" rel="stylesheet">
+  <link href="./assets/css/slick.css" rel="stylesheet">
+  <!-- Slick CSS -->
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css"/>
+  <link href="https://unpkg.com/lucide-static@latest/font/lucide.css" rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="./lightbox.js"></script>
+
+  <style>
+    /* Numbers Section */
+    #numbers-section {
+      background-image: url('./assets/images/back.png');
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 100px 10%;
+      text-align: center;
+      position: relative;
+    }
+    #numbers-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5); /* Dark overlay for readability */
+      z-index: 1;
+    }
+    #numbers-section > * {
+      position: relative;
+      z-index: 2;
+    }
+    .numbers-heading {
+      color: white;
+      margin-bottom: 70px;
+      margin-left: 60px;
+      text-transform: uppercase;
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+    }
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    #number-card {
+      background: #fefde6; /* Whitish background */
+      color: #563329; /* Brownish text */
+      padding: 30px 25px;
+      border-radius: 12px;
+      min-height: 200px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    #number-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.6);
+    }
+    .counter-num {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #563329; /* Ensure counter is brownish */
+    }
+
+    /* Services Section */
+    .services {
+      padding: 100px 10%;
+      background: #f8f7ec;
+      text-align: center;
+    }
+    .services h4 {
+      color: #563329;
+      font-family: cursive;
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .services h2 {
+      font-size: 3rem;
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 40px;
+      color: #222;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    .card {
+      background: #563329;
+      color: #fefde6;
+      padding: 30px 25px 25px 25px;
+      border-radius: 12px;
+      min-height: 220px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card img {
+      width: 80px;
+      margin-bottom: 20px;
+      background: #fff;
+      padding: 10px;
+      border-radius: 10px;
+    }
+    .card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .card p {
+      font-size: 0.95rem;
+      color: #ddd;
+      line-height: 1.5;
+    }
+    .card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.5);
+    }
+
+    /* Technologies Section */
+    #tech {
+      background-image: url('./assets/images/back.png');
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+      color: white;
+      padding: 100px 10%;
+      position: relative;
+    }
+    #tech::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5); /* Dark overlay for readability */
+      z-index: 1;
+    }
+    #tech > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Projects Section */
+    #projects {
+      padding: 100px 10% 0px 10%;
+      background: #f8f7ec;
+      text-align: center;
+    }
+    .proj-title {
+      color: #563329;
+      font-size: 1.75rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .proj-sub {
+      color: #222;
+      font-size: 3rem;
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 40px;
+    }
+    .project-slider-wrapper {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .project-slider {
+      display: flex;
+      gap: 30px;
+      transition: transform 0.5s ease;
+    }
+    .slide {
+      width: 300px;
+      flex-shrink: 0;
+    }
+    .card-wrap {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      position: relative;
+      height: 420px;
+      border: 1px solid #e0e0e0;
+    }
+    .card-wrap img {
+      width: 100%;
+      height: 280px;
+      object-fit: contain;
+      background: #f8f7ec;
+      transition: transform 0.6s ease, opacity 0.6s ease;
+    }
+    .card-wrap:hover img {
+      transform: scale(1.03);
+      opacity: 0.95;
+    }
+    .project-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 140px;
+      background: linear-gradient(to top, rgba(86, 51, 41, 0.95), rgba(86, 51, 41, 0.7));
+      color: white;
+      padding: 25px;
+      text-align: left;
+      transform: translateY(20px);
+      transition: transform 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .card-wrap:hover .project-overlay {
+      transform: translateY(0);
+    }
+    .project-overlay h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fefde6;
+    }
+    .project-overlay p {
+      font-size: 1rem;
+      opacity: 0.95;
+      color: #ddd;
+    }
+    .card-wrap:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    }
+    /* Navigation Arrows */
+    .project-slider-wrapper .slick-prev,
+    .project-slider-wrapper .slick-next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #563329;
+      color: white;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      z-index: 10;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .project-slider-wrapper .slick-prev {
+      left: -25px;
+    }
+    .project-slider-wrapper .slick-next {
+      right: -25px;
+    }
+    .project-slider-wrapper .slick-prev:hover,
+    .project-slider-wrapper .slick-next:hover {
+      background: #b49b51;
+    }
+    .project-slider-wrapper .slick-prev:before,
+    .project-slider-wrapper .slick-next:before {
+      font-size: 20px;
+      color: white;
+    }
+    #number-card{
+      background: #fefde6f3; /* Whitish background */
+      padding: 30px 25px;
+      border-radius: 12px;
+      min-height: 200px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgb(0, 0, 0);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    #number-card h3{
+      font-size: 3.5rem;
+    }
+    #number-card p{
+      font-size: 1.1rem;
+      color: #563329;
+    }
+
+    /* Navbar Responsive */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 10px;
+    }
+    .hamburger div {
+      width: 25px;
+      height: 3px;
+      background: #ffffff;
+      margin: 3px 0;
+      transition: 0.3s;
+    }
+
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+      .nav-links {
+        position: fixed;
+        right: -100%;
+        top: 70px;
+        flex-direction: column;
+        background-color: #f8f7ec;
+        width: 250px;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+        padding: 20px 0;
+        height: calc(100vh - 70px);
+        z-index: 1001;
+      }
+      .nav-links.active {
+        right: 0;
+        display: flex !important;
+      }
+      .nav-links a {
+        margin: 10px 0;
+      }
+    }
+
+  </style>
+
+</head>
+<body class="bg-[#f8f7ec] text-[#222] font-sans">
+
+  <!-- Navbar -->
+  <header id="navbar">
+  <nav class="flex justify-between items-center w-full px-4 ">
+      <div class="logo">
+        <a href="./index.html"><img src="./assets/images/sadialogo.png" class="h-12 w-12 md:h-16 md:w-16"></a>
+      </div>
+    <div class="nav-links mobile hidden md:flex flex-col md:flex-row items-center gap-4">
+      <a href="./services.html">SERVICES</a>
+      <a href="./projects.html">PROJECTS</a>
+      <a href="./about.html">ABOUT ME</a>
+      <a href="./quote.html" class="btn-quote-dark btn-animate" style="color: black;">
+        GET A QUOTE
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+        </svg>
+      </a>
+    </div>
+    <div class="hamburger md:hidden">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative h-screen flex items-center justify-center">
+    <video autoplay muted loop playsinline id="background-video" class="absolute inset-0 w-full h-full object-cover z-0">
+      <source src="./assets/images/file.mp4" type="video/mp4">
+    </video>
+    <div class="relative z-10 text-left md:text-left mr-0 md:mr-[300px] mt-5 max-w-md md:max-w-lg">
+      <h1 class="text-4xl md:text-6xl font-bold mb-4 text-white">Hello, I'm Sadia Islam</h1>
+      <p class="text-xl md:text-2xl mb-6 text-gray-200">Full Stack Web Developer | HTML, CSS, JS, PHP, Laravel, React</p>
+      <a href="./assets/images/SADIA ISLAM - FULL STACK WEB DEVELOPER Resume .pdf" class="btn-quote-dark btn-animate" download>
+        DOWNLOAD CV
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- About Me -->
+  <section id="about" class="py-40 px-8 md:px-20 grid md:grid-cols-2 gap-10 items-center">
+    <div class="about-text text-center">
+      <h2 class="text-3xl font-bold mb-4 fade-left" style="color: #563329; font-family: cursive;">About Me</h2>
+      <p class="text-lg text-gray-700 leading-relaxed mb-4 fade-left">
+        Committed to delivering results through a detail-oriented approach, clear communication, and a passion for continuous improvement in web development.
+      </p>
+      <p class="text-gray-600 fade-left">
+        I am Sadia Islam, a full-stack web developer specializing in building high-performance, scalable web solutions. With expertise in Laravel, React, and MySQL, I deliver secure, efficient, and maintainable applications tailored to client needs. My focus is on translating business objectives into intuitive digital experiences while ensuring clean architecture, optimized performance, and long term reliability.
+      </p>
+      <a href="./about.html" class="btn-brown btn-animate mt-6 fade-left">
+        READ MORE
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+        </svg>
+      </a>
+    </div>
+    <img src="./assets/images/pic (1).jpg" alt="Sadia Islam" class="about-img shadow-lg mx-auto rotate-in">
+  </section>
+
+  <!-- Numbers Section -->
+  <section id="numbers-section">
+    <h1 class="text-1xl font-bold numbers-heading fade-left" style="color: white; margin-bottom: 70px; margin-left: 60px; text-transform: uppercase;">ME IN NUMBERS</h1>
+    <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-8 justify-items-center numbers-grid">
+      <div id="number-card" class="rounded-xl p-8 w-64 text-center card hover-card slide-up" >
+        <h3 class="font-extrabold mb-2 counter-num" data-target="12+">12+</h3>
+        <p>Projects Successfully Delivered</p>
+      </div>
+      <div id="number-card" class="rounded-xl p-8 w-64 text-center card hover-card slide-up">
+        <h3 class="text-6xl font-extrabold mb-2 counter-num" data-target="3+">3+</h3>
+        <p>Years of Coding Experience</p>
+      </div>
+      <div id="number-card" class="rounded-xl p-8 w-64 text-center card hover-card slide-up">
+        <h3 class="text-6xl font-extrabold mb-2 counter-num" data-target="8+">8+</h3>
+        <p>Technologies Mastered</p>
+      </div>
+      <div id="number-card" class="rounded-xl p-8 w-64 text-center card hover-card slide-up" style="grid-column: 1 / -1;">
+        <h3 class="text-6xl font-extrabold mb-2 counter-num" data-target="100%">100%</h3>
+        <p>Client Satisfaction Rate</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- Services -->
+  <section class="services text-center">
+    <h4 style="color: #563329; font-family: cursive;">MY SERVICES</h4>
+    <h2>Custom Web Solutions to Help Your Business Succeed</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="./assets/images/development.png" alt="Custom Web Application Development">
+        <h3>Custom Web Application Development</h3>
+        <p>End-to-end web development tailored to your business needs. From idea to deployment, I create scalable, secure, and high-performance applications using Laravel, React, and MySQL.</p>
+      </div>
+      <div class="card">
+        <img src="./assets/images/coding.png" alt="Responsive Website Design">
+        <h3>Responsive Website Design</h3>
+        <p>Pixel-perfect, mobile-first websites designed for a seamless user experience. I specialize in clean UI, modern design principles, and fast-loading pages that engage your audience.</p>
+      </div>
+      <div class="card">
+        <img src="./assets/images/full-stack.png" alt="API Integration & Ongoing Maintenance">
+        <h3>API Integration & Ongoing Maintenance</h3>
+        <p>I integrate third-party services, build custom APIs, and provide ongoing support to keep your web applications reliable, secure, and up-to-date.</p>
+      </div>
+    </div>
+    <a href="./services.html" class="btn-brown btn-animate px-6 py-3 rounded-full flex items-center gap-3 inline-flex fade-left" style="margin-top: 50px; width: auto; padding: 12px 24px;">
+      View All Services
+      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+      </svg>
+    </a>
+  </section>
+  
+  <!-- Technologies I Work With -->
+  <section id="tech" class=" px-8" style="background-color: var(--color_20); color: var(--color_50);">
+    <div class="max-w-6xl mx-auto">
+      <p class="text-center text-sm uppercase tracking-widest opacity-90 animate-fade-in" style="animation-delay: 0s;">Technologies | Work With</p>
+      <h3 class="text-center text-xl md:text-2xl mt-2 mb-10 opacity-90 animate-fade-in" style="animation-delay: 0.1s;">Proven expertise in modern frameworks and tools.</h3>
+      <div class="flex justify-center gap-12 max-w-4xl mx-auto">
+        <div class="tech-icon  slide-up" style="animation-delay: 0.2s;">
+          <img src="./assets/images/pic (16).png" alt="MySQL" />
+        </div>
+        <div class="tech-icon  slide-up " style="animation-delay: 0.5s;">
+          <img src="./assets/images/pic (15).png" alt="Tailwind CSS" />
+        </div>
+        <div class="tech-icon  slide-up" style="animation-delay: 0.8s;">
+          <img src="./assets/images/pic (13).png" alt="GitHub" />
+        </div>
+        <div class="tech-icon  slide-up" style="animation-delay: 0.11s;">
+          <img src="./assets/images/pic (12).png" alt="Docker" />
+        </div>
+        <div class="tech-icon  slide-up" style="animation-delay: 0.14s;">
+          <img src="./assets/images/pic 1 (15).png" alt="React" />
+        </div>
+        <div class="tech-icon  slide-up" style="animation-delay: 0.17s;">
+          <img src="./assets/images/pic (14).png" alt="Laravel" />
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Projects -->
+  <section id="projects" class="px-8 text-center">
+    <div class="max-w-6xl mx-auto mb-10">
+      <h2 class="proj-title fade-left" style="font-size: 25px;">Featured Projects</h2>
+      <p class="proj-sub fade-left" style="font-size: 35px;">Building Digital Solutions People Love</p>
+    </div>
+    <div class="project-slider-wrapper max-w-6xl mx-auto overflow-hidden relative">
+      <div class="project-slider flex gap-8" >
+        <div class="slide"><a href="https://broastcafe.com/"><div class="card-wrap slide-up"><img src="./assets/images/bcafe.png" alt="Project 1"><div class="project-overlay"><h3>Broast Cafe Website</h3><p>Location: Chattogram</p></div></div></a></div>
+        <div class="slide"><a href="./sushi/sushi-restaurant.html"><div class="card-wrap slide-up"><img src="./assets/images/sushi.png" alt="Project 2"><div class="project-overlay"><h3>Sushi Restaurant</h3><p>Location: Global</p></div></div></a></div>
+        <div class="slide"><a href="https://sadia99-code.github.io/Jaituner-Jaika-Restoora/"><div class="card-wrap slide-up"><img src="./assets/images/jaitun.png" alt="Project 3"><div class="project-overlay"><h3>A Bangla Restora</h3><p>Location: Bangladesh</p></div></div></a></div>
+      </div>
+    </div>
+    <a href="./projects.html" class="btn-brown btn-animate rounded-full flex items-center gap-2 inline-flex fade-left" style="margin-top: 70px; color: white;">
+        All Projects
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate bi bi-arrow-down-right" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"></path>
+        </svg>
+      </a>
+  </section>
+
+  <!-- Footer -->
+    <!-- Footer -->
+  <footer class="footer-main" style="background-color: #563329; color: white; text-align: center;">
+    <div class="footer-brand mb-5" style="font-weight: 400;">SADIA ISLAM</div>
+    <div class="footer-columns">
+      <div class="footer-column">
+        <ul class="mt-5">
+          <li><a href="./services.html" style="font-weight: 400 !important; font-size: 15px !important;">SERVICES</a></li>
+          <li><a href="./projects.html" style="font-weight: 400 !important; font-size: 15px !important;">PROJECTS</a></li>
+          <li><a href="./about.html" style="font-weight: 400 !important; font-size: 15px !important;">ABOUT ME</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h6 class="mb-4">ADDRESS</h6>
+        <p>CHITTAGONG, BANGLADESH</p>
+        <p>+880-1881875813</p>
+        <p>sadia.islam.si42@gmail.com</p>
+      </div>
+      <div class="footer-column socials">
+        <h6 class="mb-4">SOCIALS</h6>
+        <a style="margin-left: 105px; text-align: center;" href="https://www.facebook.com/sadia.ashraf2809">Facebook</a>
+        <a style="margin-left: 105px; text-align: center;" href="">Instagram</a>
+        <a style="margin-left: 105px; text-align: center;" href="">LinkedIn</a>
+      </div>
+      <div class="footer-column inquiries">
+        <h6 class="mb-4">INQUIRIES</h6>
+        <a href="./quote.html" class="btn-quote-dark btn-animate mt-5 ms-5">GET A QUOTE
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="arrow-animate" viewBox="0 0 16 16">
+            <path fill-rule="evenodd" d="M14 13.5a.5.5 0 0 1-.5.5h-6a.5.5 0 0 1 0-1h4.793L2.146 2.854a.5.5 0 1 1 .708-.708L13 12.293V7.5a.5.5 0 0 1 1 0z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+  <div class="footer-bottom-inner">
+    <a href="./privacy-policy.html">Privacy Policy</a>
+    <a href="./accessibility-statement.html">Accessibility Statement</a>
+    <p class="mt-4">© 2025 Sadia Islam. All rights reserved.</p>
+  </div>
+</div>
+
+  </footer>
+
+  <!-- GSAP Animations -->
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Fade Left
+    gsap.utils.toArray(".fade-left").forEach(el => {
+      gsap.fromTo(el, {x: -100, opacity: 0}, {x: 0, opacity: 1, duration: 0.8, scrollTrigger:{trigger: el, start: "top 85%"}});
+    });
+
+    // Slide Up
+    gsap.utils.toArray(".slide-up").forEach(el => {
+      gsap.fromTo(el, {y: 80, opacity: 0}, {y: 0, opacity: 1, duration: 1, ease:"power3.out", scrollTrigger:{trigger: el, start: "top 90%"}});
+    });
+
+    // Rotate In
+    gsap.utils.toArray(".rotate-in").forEach(el => {
+      gsap.fromTo(el, {rotation: 45, opacity: 0}, {rotation: 0, opacity: 1, duration: 1, ease:"power2.out", scrollTrigger:{trigger: el, start: "top 85%"}});
+    });
+
+    // Counter
+    ScrollTrigger.create({
+      trigger: "#numbers-section",
+      start: "top 80%",
+      once: true,
+      onEnter: () => {
+        document.querySelectorAll(".counter-num").forEach(counter => {
+          const text = counter.getAttribute("data-target") || counter.textContent.trim();
+          const match = text.match(/(\d+)(.*)/);
+          if (match) {
+            const target = parseInt(match[1], 10);
+            const suffix = match[2] || "";
+            let obj = { val: 0 };
+            gsap.to(obj, {
+              val: target,
+              duration: 2,
+              ease: "power1.out",
+              onUpdate: () => counter.textContent = Math.floor(obj.val) + suffix,
+              onComplete: () => counter.textContent = target + suffix
+            });
+          }
+        });
+      }
+    });
+
+    // Hero sequential animations
+    const heroTl = gsap.timeline();
+    heroTl.fromTo("#hero h1", {x: -100, opacity: 0}, {x: 0, opacity: 1, duration: 0.8})
+      .fromTo("#hero p", {x: -100, opacity: 0}, {x: 0, opacity: 1, duration: 0.8})
+      .fromTo("#hero a", {x: -100, opacity: 0}, {x: 0, opacity: 1, duration: 0.8});
+
+    // Animate headings
+    gsap.to(".services h4", { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.2 });
+    gsap.to(".services h2", { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.4 });
+
+    // Animate service cards one by one with stagger
+    gsap.fromTo(".card", { y: 50, opacity: 0 }, {
+      scrollTrigger: { trigger: ".cards", start: "top 85%" },
+      y: 0,
+      opacity: 1,
+      duration: 0.8,
+      ease: "power3.out",
+      stagger: 0.2
+    });
+
+    // Impressive hover effect for service cards
+    gsap.utils.toArray(".card").forEach(card => {
+      card.addEventListener("mouseenter", () => {
+        gsap.to(card, {
+          scale: 1.1,
+          rotation: 3,
+          boxShadow: "0 30px 60px rgba(0,0,0,0.6), 0 0 20px rgba(86, 51, 41, 0.4)",
+          duration: 0.5,
+          ease: "power3.out",
+          transformOrigin: "center"
+        });
+      });
+      card.addEventListener("mouseleave", () => {
+        gsap.to(card, {
+          scale: 1,
+          rotation: 0,
+          boxShadow: "0 4px 8px rgba(0,0,0,0.15)",
+          duration: 0.4,
+          ease: "power2.inOut"
+        });
+      });
+    });
+  </script>
+
+  <!-- Hamburger Menu JavaScript -->
+  <script>
+    $('.hamburger').click(function(){
+      $('.nav-links').toggleClass('active');
+    });
+  </script>
+</body>
+</html>
+

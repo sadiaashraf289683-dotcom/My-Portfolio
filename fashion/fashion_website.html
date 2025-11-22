@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fashion Website - Trendy Styles</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href="../assets/images/fashion_fav_icon.png" type="image/x-icon" />
+    <style>
+        body {
+            font-family: cursive;
+            background-image: url('./assets/images/fashionbg.png');
+            margin: 0;
+            color: #4a2c40;
+        }
+        header {
+            background: rgba(121, 66, 74, 0.8);
+            backdrop-filter: blur(5px);
+            color: #fff;
+            box-shadow: 2px 2px 10px rgba(55, 52, 52, 0.1);
+            padding: 0.2rem 2rem;
+            top: 0;
+            z-index: 1000;
+        }
+        header nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        header nav h1 {
+            margin: 0;
+            font-weight: 700;
+            font-size: 2.2rem;
+            font-family: 'Brush Script MT', cursive;
+            cursor: pointer;
+        }
+        header nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            margin: 0;
+            padding: 0;
+        }
+        header nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            font-family: cursive;
+        }
+        header nav ul li a:hover {
+           color: rgba(249, 237, 239, 0.8);
+        }
+        .hero {
+            background: rgba(121, 66, 74, 0.8) center/cover no-repeat;
+            backdrop-filter: blur(5px);
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero-title {
+            font-size: 3rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin: 0;
+            opacity: 0;
+            animation: fadeInDown 1s forwards;
+        }
+        .hero-description {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            max-width: 600px;
+            opacity: 0;
+            animation: fadeInUp 1s forwards;
+            animation-delay: 0.5s;
+        }
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .products-section {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .products-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: rgba(121, 66, 74, 0.8);
+            font-family: cursive;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .product-card {
+            background: #fff0f6;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(74, 44, 64, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            text-align: center;
+            font-family: cursive;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 20px rgba(74, 44, 64, 0.15);
+        }
+        .product-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        .product-info {
+            padding: 1rem;
+        }
+        .product-info h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.3rem;
+            color:rgba(121, 66, 74, 0.8);
+            font-family: 'Poppins', sans-serif;
+        }
+        .product-info p {
+            margin: 0 0 1rem 0;
+            color: rgba(121, 66, 74, 0.8);
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+        .product-info .price {
+            font-weight: 700;
+            font-size: 1.1rem;
+            background-color: rgba(121, 66, 74, 0.8);
+            color:white;
+            font-family: 'Poppins', sans-serif;
+        }
+        footer {
+            background-color: rgba(121, 66, 74, 0.8);
+            color: rgba(249, 237, 239, 0.8);
+            text-align: center;
+            padding: 1.5rem 1rem;
+            margin-top: 3rem;
+            font-family: 'Poppins', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <h1 class="logo">Trendy Styles</h1>
+            <ul>
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home" style="font-family: cursive;">
+        <a href="products.html" style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; text-decoration: none;">
+            <h2 class="hero-title" style="color: white;text-shadow: 2px 2px 4px rgba(121, 66, 74, 0.8);">Discover Your Style</h2>
+            <p class="hero-description" style="color: white; text-shadow: 2px 2px 4px rgba(121, 66, 74, 0.8);">Explore the latest trends and timeless classics in fashion. Our curated collection offers something for everyone, helping you express your unique personality with confidence and elegance.</p>
+        </a>
+    </section>
+
+    <section class="products-section" id="products">
+        <h2>Featured Products</h2>
+        <div class="products-grid" id="products-grid">
+            <!-- Products will be loaded here by JavaScript -->
+        </div>
+    </section>
+
+    <section class="about-section" id="about" style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; text-align: center;">
+        <h2>About Us</h2>
+        <p>Trendy Styles is your go-to fashion destination for the latest trends and timeless classics. We offer a curated collection of clothing and accessories to help you express your unique style.</p>
+    </section>
+
+    <section class="contact-section" id="contact" style="max-width: 1200px; margin: 2rem auto; padding: 0 1rem; text-align: center;">
+        <h2>Contact Us</h2>
+        <form id="contact-form" style="display: flex; flex-direction: column; gap: 1rem; max-width: 400px; margin: 0 auto;">
+            <input type="text" placeholder="Your Name" required style="padding: 0.5rem; font-size: 1rem; border: 1px solid rgba(121, 66, 74, 0.8);" />
+            <input type="email" placeholder="Your Email" required style="padding: 0.5rem; font-size: 1rem; border: 1px solid rgba(121, 66, 74, 0.8);" />
+            <textarea placeholder="Your Message" required style="padding: 0.5rem; font-size: 1rem; border: 1px solid rgba(121, 66, 74, 0.8);" rows="4"></textarea>
+            <button type="submit" style="background-color:rgba(121, 66, 74, 0.8); color: #fff; border: none; padding: 0.75rem; font-size: 1rem; cursor: pointer; border-radius: 5px;">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 Trendy Styles. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const products = [
+            {
+                id: 1,
+                name: "Floral Summer Dress",
+                description: "Light and breezy floral dress perfect for summer days.",
+                price: "$49.99",
+                image: "../assets/images/fashion1.png"
+            },
+            {
+                id: 2,
+                name: "Classic Denim Jacket",
+                description: "Timeless denim jacket with a comfortable fit.",
+                price: "$79.99",
+                image: "../assets/images/fashion2.png"
+            },
+            {
+                id: 3,
+                name: "Elegant Evening Gown",
+                description: "Sophisticated gown for special occasions.",
+                price: "$149.99",
+                image: "../assets/images/fashion3.png"
+            },
+            {
+                id: 4,
+                name: "Casual Sneakers",
+                description: "Comfortable and stylish sneakers for everyday wear.",
+                price: "$59.99",
+                image: "../assets/images/fashion4.png"
+            }
+        ];
+
+        const productsGrid = document.getElementById('products-grid');
+
+        products.forEach(product => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <img src="${product.image}" alt="${product.name}" />
+                <div class="product-info">
+                    <h3>${product.name}</h3>
+                    <p>${product.description}</p>
+                    <p class="price">${product.price}</p>
+                    <a href="fashion_order.html" style="display:inline-block;margin-top:0.5rem;background:rgba(121,66,74,0.8);color:#fff;padding:0.5rem 1.2rem;border-radius:5px;text-decoration:none;font-weight:600;transition:background 0.2s;">Order Now</a>
+                </div>
+            `;
+            productsGrid.appendChild(card);
+        });
+
+        // Contact form submission handler (enhanced with popup)
+        // Create popup modal container
+        const popupContainer = document.createElement('div');
+        popupContainer.id = 'popup-container';
+        popupContainer.style.position = 'fixed';
+        popupContainer.style.top = '20px';
+        popupContainer.style.right = '20px';
+        popupContainer.style.backgroundColor = 'rgba(121, 66, 74, 0.9)';
+        popupContainer.style.color = 'white';
+        popupContainer.style.padding = '1rem 1.5rem';
+        popupContainer.style.borderRadius = '8px';
+        popupContainer.style.boxShadow = '0 4px 10px rgba(74, 44, 64, 0.3)';
+        popupContainer.style.fontFamily = "'Poppins', sans-serif";
+        popupContainer.style.fontSize = '1rem';
+        popupContainer.style.zIndex = '3000';
+        popupContainer.style.display = 'none';
+        popupContainer.style.cursor = 'pointer';
+        popupContainer.style.userSelect = 'none';
+        document.body.appendChild(popupContainer);
+
+        function showPopup(message) {
+            popupContainer.textContent = message;
+            popupContainer.style.display = 'block';
+            setTimeout(() => {
+                popupContainer.style.display = 'none';
+            }, 4000);
+        }
+
+        popupContainer.addEventListener('click', () => {
+            popupContainer.style.display = 'none';
+        });
+
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showPopup('Thank you for contacting us! We will get back to you soon.');
+            this.reset();
+        });
+
+        // Hamburger Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        if (hamburger && navMenu) {
+            hamburger.addEventListener('click', function() {
+                hamburger.classList.toggle('active');
+                navMenu.classList.toggle('active');
+            });
+        }
+    </script>
+</body>
+</html>
+

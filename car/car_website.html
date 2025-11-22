@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Cars - Premium Auto Collection</title>
+    <link rel="icon" type="image/png" href="../assets/images/favcaricon.png">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="car-page">
+    <header class="glass-header">
+        <nav>
+            <div class="logo">
+                <h1>LuxuryCars</h1>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#models">Models</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero-section">
+            <div class="hero-content glass-card">
+                <h1>Experience Luxury</h1>
+                <p>Discover our exclusive collection of premium vehicles</p>
+                <a href="#models" class="cta-button">Explore Models</a>
+            </div>
+        </section>
+
+        <section id="models" class="models-section">
+            <h2>Featured Models</h2>
+            <div class="car-grid">
+                <div class="car-card glass-card">
+                    <img src="../assets/images/luxury-sedan.jpg" alt="Luxury Sedan">
+                    <h3>Luxury Sedan</h3>
+                    <p>Starting from $75,000</p>
+                    <ul class="features">
+                        <li><i class="fas fa-tachometer-alt"></i> 0-60 mph: 4.5s</li>
+                        <li><i class="fas fa-horse"></i> 400 HP</li>
+                        <li><i class="fas fa-gas-pump"></i> 25 MPG</li>
+                    </ul>
+                    <a href="car_details.html?car=luxury-sedan" class="details-button">View Details</a>
+                </div>
+
+                <div class="car-card glass-card">
+                    <img src="../assets/images/sports-car.jpg" alt="Sports Car">
+                    <h3>Sports Car</h3>
+                    <p>Starting from $95,000</p>
+                    <ul class="features">
+                        <li><i class="fas fa-tachometer-alt"></i> 0-60 mph: 3.2s</li>
+                        <li><i class="fas fa-horse"></i> 550 HP</li>
+                        <li><i class="fas fa-gas-pump"></i> 22 MPG</li>
+                    </ul>
+                    <a href="car_details.html?car=sports-car" class="details-button">View Details</a>
+                </div>
+
+                <div class="car-card glass-card">
+                    <img src="../assets/images/suv.jpg" alt="Luxury SUV">
+                    <h3>Luxury SUV</h3>
+                    <p>Starting from $85,000</p>
+                    <ul class="features">
+                        <li><i class="fas fa-tachometer-alt"></i> 0-60 mph: 5.0s</li>
+                        <li><i class="fas fa-horse"></i> 375 HP</li>
+                        <li><i class="fas fa-gas-pump"></i> 28 MPG</li>
+                    </ul>
+                    <a href="car_details.html?car=luxury-suv" class="details-button">View Details</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services-section">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <a href="maintenance_service.html" class="service-card glass-card">
+                    <div class="service-icon">
+                        <i class="fas fa-wrench"></i>
+                    </div>
+                    <h3>Premium Maintenance</h3>
+                    <p>Expert service by certified technicians</p>
+                    <span class="learn-more">Learn More <i class="fas fa-arrow-right"></i></span>
+                </a>
+                
+                <a href="insurance_service.html" class="service-card glass-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Insurance</h3>
+                    <p>Comprehensive coverage options</p>
+                    <span class="learn-more">Learn More <i class="fas fa-arrow-right"></i></span>
+                </a>
+                
+                <a href="test_drive.html" class="service-card glass-card">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Test Drive</h3>
+                    <p>Experience your dream car</p>
+                    <span class="learn-more">Learn More <i class="fas fa-arrow-right"></i></span>
+                </a>
+            </div>
+        </section>
+
+        <section id="about" class="about-section glass-card">
+            <h2>About Us</h2>
+            <p>We are dedicated to providing the finest luxury vehicles and exceptional customer service. With over 20 years of experience, we ensure that every client receives personalized attention and the perfect vehicle to match their lifestyle.</p>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <h2>Contact Us</h2>
+            <div class="contact-container glass-card">
+                <form id="contact-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <select required>
+                            <option value="">Select Model</option>
+                            <option value="sedan">Luxury Sedan</option>
+                            <option value="sports">Sports Car</option>
+                            <option value="suv">Luxury SUV</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="glass-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Visit Us</h3>
+                <p>123 Luxury Lane</p>
+                <p>Beverly Hills, CA 90210</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Phone: (555) 123-4567</p>
+                <p>Email: info@luxurycars.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LuxuryCars. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="./js/app.js"></script>
+</body>
+</html> 
+
